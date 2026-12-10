@@ -699,31 +699,40 @@ pub(crate) fn pane_width(saved: f32, available: f32) -> (f32, f32) {
     (width.clamp(PANE_MIN, max), max)
 }
 
-/// The pane at the right edge of the mail view, while it is open: as tall as the mail view, its
-/// left edge dragged to resize it; the message list and the reading pane make room for it. Laid
-/// out before them ([`crate::mail_view::show`]).
+/// The pane at the right edge of the mail view, while it is open: as tall as the mail panes, its
+/// left edge dragged to resize it; the message list and the reading pane make room for it. It
+/// lines up with the ribbon's sheet: its right edge under the sheet's, and as far from the
+/// reading pane as the panes are from the sheet. Laid out before them ([`crate::mail_view::show`]).
 pub(crate) fn dock(app: &mut MailApp, ui: &mut Ui) {
     if !app.riser.open {
         return;
     }
     let t = Tokens::get(ui.ctx());
+    let area = ui.max_rect();
+    let (right, gap) =
+        app.hit.rect("ribbonBand", 0).map_or((0.0, 0.0), |sheet| ((area.right() - sheet.right()).max(0.0), (area.top() - sheet.bottom()).max(0.0)));
     let (width, max) = pane_width(app.ui.riser_width, ui.available_width());
-    let frame = egui::Frame::NONE.fill(t.surface).stroke(egui::Stroke::new(1.0, t.border)).inner_margin(egui::Margin::same(12));
+    let margin = egui::Margin { left: gap as i8, right: right as i8, top: 0, bottom: 0 };
+    let frame = egui::Frame::NONE.fill(t.surface).stroke(egui::Stroke::new(1.0, t.border)).inner_margin(egui::Margin::same(12)).outer_margin(margin);
     let now = crate::now_ms();
     let mut closed = false;
-    let shown = egui::Panel::right("riser_pane").default_size(width).size_range(PANE_MIN..=max).resizable(true).frame(frame).show(ui, |ui| {
-        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
-        ui.horizontal(|ui| {
-            let (icon, _) = ui.allocate_exact_size(vec2(18.0, 18.0), egui::Sense::hover());
-            paint_icon(ui.painter(), icon);
-            ui.label(RichText::new(tl!("Track in RISER")).font(semibold(14.0)));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                closed = ui.add(egui::Button::new("✕").frame(false)).on_hover_text(tl!("Close")).clicked();
-            });
-        });
-        ui.separator();
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| body(app, ui, now));
-    });
+    let shown =
+        egui::Panel::right("riser_pane").default_size(width).size_range(PANE_MIN..=max).resizable(true).show_separator_line(false).frame(frame).show(
+            ui,
+            |ui| {
+                ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+                ui.horizontal(|ui| {
+                    let (icon, _) = ui.allocate_exact_size(vec2(18.0, 18.0), egui::Sense::hover());
+                    paint_icon(ui.painter(), icon);
+                    ui.label(RichText::new(tl!("Track in RISER")).font(semibold(14.0)));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        closed = ui.add(egui::Button::new("✕").frame(false)).on_hover_text(tl!("Close")).clicked();
+                    });
+                });
+                ui.separator();
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| body(app, ui, now));
+            },
+        );
     app.hit.add("riserPane", 0, shown.response.rect);
     app.ui.riser_width = shown.response.rect.width();
     if closed {
