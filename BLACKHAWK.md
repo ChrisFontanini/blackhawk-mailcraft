@@ -40,12 +40,13 @@ The workflow sets these as environment variables at compile time. None of them i
 |---|---|
 | `MAILCRAFT_RISER_URL` | RISER's address, `https://…`. The API is under `/v1` and record pages under `/e/<table>/<id>`. |
 | `MAILCRAFT_RISER_SCOPE` | `api://<RISER_Backend application id>/access_as_user` |
+| `MAILCRAFT_RISER_TENANT` | The directory RISER_Backend is registered in: its tenant GUID or a verified domain (`common`, `organizations` and `consumers` are refused). RISER's API is single-tenant, so RISER tokens are always asked for at `https://login.microsoftonline.com/<tenant>/oauth2/v2.0/…`, for the silent token and the Sign in to RISER page alike, whatever directory the account names. |
 | `MAILCRAFT_RELEASE_KEYS` | Blackhawk's ed25519 public keys in base64, comma-separated: the key in use, then the spare (`cargo xtask release-key new`). Only the first two are read. |
 | `MAILCRAFT_MS_CLIENT_ID` | The "MailCraft (Blackhawk)" Entra registration. |
 | `MAILCRAFT_REPORT_URL` | `none`, so no problem report goes to the upstream relay and Help › Report a Problem offers Open on GitHub only. Use `none` rather than an empty value: a Windows runner may drop an empty variable, and then `.cargo/config.toml` would put upstream's relay back. |
 | `MAILCRAFT_GOOGLE_CLIENT_ID`, `MAILCRAFT_GOOGLE_CLIENT_SECRET` | Empty. |
 
-- If `MAILCRAFT_RISER_URL` or `MAILCRAFT_RISER_SCOPE` is missing or invalid, the build offers no
+- If `MAILCRAFT_RISER_URL`, `MAILCRAFT_RISER_SCOPE` or `MAILCRAFT_RISER_TENANT` is missing or invalid, the build offers no
   Track in RISER. It doesn't fail.
 - If `MAILCRAFT_RELEASE_KEYS` is missing, the build downloads no update at all.
 
