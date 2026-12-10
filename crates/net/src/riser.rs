@@ -130,19 +130,24 @@ pub struct Settings {
     pub base: String,
     /// What a token for RISER is asked for (`api://<RISER_Backend>/access_as_user`).
     pub scope: String,
+    /// The directory RISER's API is registered in (a single-tenant API): its tokens are always
+    /// asked for there, never at `/common`.
+    pub tenant: String,
 }
 
-/// This build's RISER: `MAILCRAFT_RISER_URL` and `MAILCRAFT_RISER_SCOPE` as the build was given
-/// them. `None` when either is missing or isn't one ([`Settings::from_build`]): such a build
-/// offers no Track in RISER.
+/// This build's RISER: `MAILCRAFT_RISER_URL`, `MAILCRAFT_RISER_SCOPE` and `MAILCRAFT_RISER_TENANT`
+/// as the build was given them. `None` when one is missing or isn't one
+/// ([`Settings::from_build`]): such a build offers no Track in RISER.
 pub fn settings() -> Option<Settings> {
-    Settings::from_build(option_env!("MAILCRAFT_RISER_URL"), option_env!("MAILCRAFT_RISER_SCOPE"))
+    Settings::from_build(option_env!("MAILCRAFT_RISER_URL"), option_env!("MAILCRAFT_RISER_SCOPE"), option_env!("MAILCRAFT_RISER_TENANT"))
 }
 
 impl Settings {
-    /// The settings `url` and `scope` make: an `https://` address with no query or fragment, and
-    /// one scope (printable, no spaces, 300 characters at most).
-    pub fn from_build(url: Option<&str>, scope: Option<&str>) -> Option<Settings> {
+    /// The settings `url`, `scope` and `tenant` make: an `https://` address with no query or
+    /// fragment; one scope (printable, no spaces, 300 characters at most); and one directory, a
+    /// GUID or a domain (letters, digits, `-` and `.`), not one of the names that stand for many
+    /// (`common`, `organizations`, `consumers`).
+    pub fn from_build(url: Option<&str>, scope: Option<&str>, tenant: Option<&str>) -> Option<Settings> {
         let base = url?.trim().trim_end_matches('/');
         let https = base.get(..8).is_some_and(|s| s.eq_ignore_ascii_case("https://"));
         if !https || base.contains(['?', '#']) || Url::parse(base).is_err() {
@@ -152,7 +157,21 @@ impl Settings {
         if scope.is_empty() || scope.len() > 300 || !scope.bytes().all(|b| b.is_ascii_graphic()) {
             return None;
         }
-        Some(Settings { base: base.to_string(), scope: scope.to_string() })
+        let tenant = tenant?.trim().to_ascii_lowercase();
+        let label = |l: &str| !l.is_empty() && l.len() <= 63 && !l.starts_with('-') && !l.ends_with('-');
+        let named = tenant.len() <= 253
+            && tenant.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.'))
+            && tenant.split('.').all(label)
+            && !matches!(tenant.as_str(), "common" | "organizations" | "consumers");
+        if !named {
+            return None;
+        }
+        Some(Settings { base: base.to_string(), scope: scope.to_string(), tenant })
+    }
+
+    /// `oauth` signing in at RISER's directory, whatever the account's settings name.
+    pub fn at_riser(&self, oauth: &OAuth) -> OAuth {
+        OAuth { tenant: self.tenant.clone(), ..oauth.clone() }
     }
 
     /// The page of record `record` of table `entity` in RISER, for the browser; `None` when
@@ -335,50 +354,51 @@ pub struct Outcome {
     pub refresh: Option<Secret>,
 }
 
-/// A token for RISER, minted from `refresh` (the account's Microsoft refresh token) for `scope`.
-/// A sign-in that doesn't cover it is [`NetError::ConsentNeeded`].
-pub fn mint(scope: &str, oauth: &OAuth, refresh: &str) -> Result<Tokens, NetError> {
-    mint_at(&Endpoints::for_resource(oauth, Resource::Graph), scope, oauth, refresh)
+/// A token for RISER, minted from `refresh` (the account's Microsoft refresh token) for RISER's
+/// scope, at RISER's directory. A sign-in that doesn't cover it is [`NetError::ConsentNeeded`].
+pub fn mint(settings: &Settings, oauth: &OAuth, refresh: &str) -> Result<Tokens, NetError> {
+    let oauth = settings.at_riser(oauth);
+    mint_at(&Endpoints::for_resource(&oauth, Resource::Graph), &settings.scope, &oauth, refresh)
 }
 
-/// [`mint`] at `endpoints`' token endpoint: the directory `oauth` names (`/common` when it names
-/// none, which a single-tenant registration refuses).
+/// [`mint`] at `endpoints`' token endpoint.
 pub(crate) fn mint_at(endpoints: &Endpoints, scope: &str, oauth: &OAuth, refresh: &str) -> Result<Tokens, NetError> {
     let endpoints = Endpoints { scope: format!("{scope} offline_access"), ..endpoints.clone() };
     oauth::refresh_for_at(&endpoints, oauth, refresh, Resource::Graph)
 }
 
-/// Sign the owner in on Microsoft's page for RISER's scope alone (when [`mint`] said the sign-in
-/// doesn't cover it). Blocks for as long as the owner takes; `cancel` ends the wait.
-pub fn sign_in(scope: &str, oauth: &OAuth, login_hint: &str, open: &dyn Fn(&str), cancel: &AtomicBool) -> Result<Tokens, NetError> {
+/// Sign the owner in on Microsoft's page, at RISER's directory, for RISER's scope alone (when
+/// [`mint`] said the sign-in doesn't cover it). Blocks for as long as the owner takes; `cancel`
+/// ends the wait.
+pub fn sign_in(settings: &Settings, oauth: &OAuth, login_hint: &str, open: &dyn Fn(&str), cancel: &AtomicBool) -> Result<Tokens, NetError> {
+    let oauth = settings.at_riser(oauth);
     let endpoints = Endpoints {
-        scope: format!("{scope} offline_access openid profile email"),
+        scope: format!("{} offline_access openid profile email", settings.scope),
         consent: String::new(),
         fewer: String::new(),
         lesser: String::new(),
-        ..Endpoints::for_resource(oauth, Resource::Graph)
+        ..Endpoints::for_resource(&oauth, Resource::Graph)
     };
-    oauth::sign_in_at(&endpoints, oauth, login_hint, open, cancel)
+    oauth::sign_in_at(&endpoints, &oauth, login_hint, open, cancel)
 }
 
 /// `call` to this build's RISER, with the token `held` when it is still good, else one minted
 /// from `refresh`.
 pub fn run(settings: &Settings, oauth: &OAuth, refresh: &str, held: Option<Held>, call: &Call) -> Outcome {
-    run_at(&settings.base, held, call, mailcraft_time::now(), &mut || mint(&settings.scope, oauth, refresh))
+    run_at(&settings.base, held, call, mailcraft_time::now(), &mut || mint(settings, oauth, refresh))
 }
 
 /// [`run`] after signing the owner in on Microsoft's page ([`sign_in`]): the refresh token that
 /// sign-in brought comes back in [`Outcome::refresh`] whatever the call came to.
 pub fn run_signing_in(settings: &Settings, oauth: &OAuth, login_hint: &str, open: &dyn Fn(&str), cancel: &AtomicBool, call: &Call) -> Outcome {
-    let tokens = match sign_in(&settings.scope, oauth, login_hint, open, cancel) {
+    let tokens = match sign_in(settings, oauth, login_hint, open, cancel) {
         Ok(tokens) => tokens,
         Err(e) => {
             log::debug!("RISER: signing in on Microsoft's page came to nothing ({})", code_of(&e));
             return Outcome { answer: Err(token_failure(&e)), held: None, refresh: None };
         }
     };
-    let mut outcome =
-        run_at(&settings.base, Some(Held::of(&tokens)), call, mailcraft_time::now(), &mut || mint(&settings.scope, oauth, &tokens.refresh));
+    let mut outcome = run_at(&settings.base, Some(Held::of(&tokens)), call, mailcraft_time::now(), &mut || mint(settings, oauth, &tokens.refresh));
     if outcome.refresh.is_none() && !tokens.refresh.is_empty() {
         outcome.refresh = Some(Secret(tokens.refresh));
     }
