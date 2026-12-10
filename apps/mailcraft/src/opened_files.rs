@@ -56,7 +56,7 @@ pub fn base() -> Option<PathBuf> {
             .filter(|p| p.is_absolute())
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))
     }?;
-    cache.is_absolute().then(|| cache.join("MailCraft").join("Attachments"))
+    cache.is_absolute().then(|| cache.join(mailcraft_control_key::FOLDER.0).join("Attachments"))
 }
 
 /// What the owner is told when the attachment `name` couldn't be opened, by why

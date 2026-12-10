@@ -366,7 +366,10 @@ pub fn run(settings: &Settings, oauth: &OAuth, refresh: &str, held: Option<Held>
 pub fn run_signing_in(settings: &Settings, oauth: &OAuth, login_hint: &str, open: &dyn Fn(&str), cancel: &AtomicBool, call: &Call) -> Outcome {
     let tokens = match sign_in(&settings.scope, oauth, login_hint, open, cancel) {
         Ok(tokens) => tokens,
-        Err(e) => return Outcome { answer: Err(token_failure(&e)), held: None, refresh: None },
+        Err(e) => {
+            log::debug!("RISER: signing in on Microsoft's page came to nothing ({})", code_of(&e));
+            return Outcome { answer: Err(token_failure(&e)), held: None, refresh: None };
+        }
     };
     let mut outcome =
         run_at(&settings.base, Some(Held::of(&tokens)), call, mailcraft_time::now(), &mut || mint(&settings.scope, oauth, &tokens.refresh));
@@ -409,7 +412,10 @@ pub fn run_at(base: &str, held: Option<Held>, call: &Call, now: i64, mint: &mut 
 
 /// A token `mint` makes, with the refresh token it hands back noted in `refresh`.
 fn new_token(mint: &mut dyn FnMut() -> Result<Tokens, NetError>, refresh: &mut Option<Secret>) -> Result<Held, Failure> {
-    let tokens = mint().map_err(|e| token_failure(&e))?;
+    let tokens = mint().map_err(|e| {
+        log::debug!("RISER: minting a token from the account's sign-in failed ({})", code_of(&e));
+        token_failure(&e)
+    })?;
     if tokens.access.is_empty() {
         return Err(Failure::Garbled);
     }
@@ -417,6 +423,26 @@ fn new_token(mint: &mut dyn FnMut() -> Result<Tokens, NetError>, refresh: &mut O
         *refresh = Some(Secret(tokens.refresh.clone()));
     }
     Ok(Held::of(&tokens))
+}
+
+/// What is logged of a token endpoint's no: Microsoft's `AADSTS` number when it gave one, else
+/// the kind of failure. Never the text around it (it may name the account), never a token.
+pub(crate) fn code_of(error: &NetError) -> String {
+    let text = error.to_string();
+    let code = text.find("AADSTS").and_then(|at| {
+        let digits: String = text.get(at + 6..)?.chars().take_while(char::is_ascii_digit).take(12).collect();
+        (!digits.is_empty()).then(|| format!("AADSTS{digits}"))
+    });
+    code.unwrap_or_else(|| {
+        let kind = match token_failure(error) {
+            Failure::Consent => "consent needed",
+            Failure::SignInOver => "refused, no AADSTS code",
+            Failure::TooSlow => "too slow",
+            Failure::Unreachable => "unreachable",
+            _ => "no answer that could be read",
+        };
+        kind.to_string()
+    })
 }
 
 /// What a token that couldn't be had is called.
