@@ -559,7 +559,7 @@ pub(crate) fn describe_tab(app: &MailApp, name: &str) -> Tab {
     }
     #[cfg(feature = "riser")]
     if which == "Home mail" && crate::riser::offered(app) {
-        tab.groups.push(g("RISER", vec![Item::big("link", "Track in\nRISER", crate::riser::COMMAND, no()).at(5, 5)]));
+        tab.groups.push(g("RISER", vec![Item::big("riser", "Track in\nRISER", crate::riser::COMMAND, no()).at(5, 5)]));
     }
     fit::prioritise(&mut tab, which);
     tab

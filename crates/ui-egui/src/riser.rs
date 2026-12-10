@@ -5,7 +5,8 @@
 //! [`crate::Services::riser`] (`mailcraft_net::riser` on a thread of the host's).
 //!
 //! - **Opened by the owner** (Home › Track in RISER, the message's menu, command search: all run
-//!   `ui.riserTrack`, which agents may never run). It is no dialog: it stays open beside the
+//!   `ui.riserTrack`, which agents may never run). It is a pane docked at the right of the mail
+//!   view (the list and the reading pane make room for it), no dialog: it stays open beside the
 //!   window and follows the selection, and everything it knows of one message (the record
 //!   chosen, the search, the answer said, a request on its way) goes when another is selected.
 //! - **What it does, in order**: who RISER says is signed in (once per account; it must be the
@@ -25,7 +26,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, TryRecvError};
 
-use egui::{Align2, RichText, Ui, vec2};
+use egui::{RichText, Ui, vec2};
 use mailcraft_model::{Account, FolderKind, Id, Message, OAuthProvider};
 use mailcraft_net::riser::{Answer, Call, Failure, Held, Identity, Outcome, Record, Records, Regarding, Secret, Status, Target};
 use serde_json::{Value, json};
@@ -39,7 +40,6 @@ pub const COMMAND: &str = "ui.riserTrack";
 pub(crate) const DEBOUNCE_MS: f64 = 250.0;
 /// The longest search typed.
 const SEARCH_CHARS: usize = 200;
-const WIDTH: f32 = 360.0;
 
 /// What the host is asked to do: one call to RISER, with the sign-in to make it with. The
 /// refresh token goes to Microsoft's token endpoint and nowhere else; nothing here is logged.
@@ -675,36 +675,82 @@ pub(crate) fn close(app: &mut MailApp) {
     app.riser.view = None;
 }
 
-/// The window, while it is open, every frame; and what came back, whether or not it is.
+/// What came back, every frame, whether or not the pane is open (it is drawn by [`dock`]).
 pub(crate) fn show(app: &mut MailApp, ctx: &egui::Context) {
     let now = crate::now_ms();
     drive(app, now);
-    if !app.riser.open {
-        return;
-    }
-    let mut open = true;
-    egui::Window::new(RichText::new(tl!("Track in RISER")).font(semibold(14.0)))
-        .id(egui::Id::unique("riser_track"))
-        .open(&mut open)
-        .collapsible(false)
-        .resizable(false)
-        .pivot(Align2::RIGHT_TOP)
-        .default_pos(ctx.content_rect().right_top() + vec2(-24.0, 140.0))
-        .default_width(WIDTH)
-        .min_width(WIDTH)
-        .max_width(WIDTH)
-        .show(ctx, |ui| {
-            ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
-            body(app, ui, now);
-        });
-    if !open {
-        close(app);
-    }
     let waiting = app.riser.view.as_ref().and_then(|v| v.edited_at).is_some_and(|at| now - at < DEBOUNCE_MS);
-    if waiting {
+    if app.riser.open && waiting {
         ctx.request_repaint_after(std::time::Duration::from_millis(260));
     }
 }
+
+/// The narrowest the pane is dragged to, the width it starts at, and the least the message list
+/// and the reading pane keep beside it.
+pub(crate) const PANE_MIN: f32 = 280.0;
+pub const PANE_WIDTH: f32 = 340.0;
+const MAIL_KEEPS: f32 = 520.0;
+
+/// The pane's width: as the owner last dragged it (`saved`, from `ui.json`, which may hold
+/// anything), within what the mail view leaves it (`available`, its whole width); and the most.
+pub(crate) fn pane_width(saved: f32, available: f32) -> (f32, f32) {
+    let max = (available - MAIL_KEEPS).max(PANE_MIN);
+    let width = if saved.is_finite() && saved > 0.0 { saved } else { PANE_WIDTH };
+    (width.clamp(PANE_MIN, max), max)
+}
+
+/// The pane at the right edge of the mail view, while it is open: as tall as the mail view, its
+/// left edge dragged to resize it; the message list and the reading pane make room for it. Laid
+/// out before them ([`crate::mail_view::show`]).
+pub(crate) fn dock(app: &mut MailApp, ui: &mut Ui) {
+    if !app.riser.open {
+        return;
+    }
+    let t = Tokens::get(ui.ctx());
+    let (width, max) = pane_width(app.ui.riser_width, ui.available_width());
+    let frame = egui::Frame::NONE.fill(t.surface).stroke(egui::Stroke::new(1.0, t.border)).inner_margin(egui::Margin::same(12));
+    let now = crate::now_ms();
+    let mut closed = false;
+    let shown = egui::Panel::right("riser_pane").default_size(width).size_range(PANE_MIN..=max).resizable(true).frame(frame).show(ui, |ui| {
+        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+        ui.horizontal(|ui| {
+            let (icon, _) = ui.allocate_exact_size(vec2(18.0, 18.0), egui::Sense::hover());
+            paint_icon(ui.painter(), icon);
+            ui.label(RichText::new(tl!("Track in RISER")).font(semibold(14.0)));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                closed = ui.add(egui::Button::new("✕").frame(false)).on_hover_text(tl!("Close")).clicked();
+            });
+        });
+        ui.separator();
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| body(app, ui, now));
+    });
+    app.hit.add("riserPane", 0, shown.response.rect);
+    app.ui.riser_width = shown.response.rect.width();
+    if closed {
+        close(app);
+    }
+}
+
+/// RISER's own icon (Blackhawk's, bundled: never fetched), drawn as the picture it is into `r`.
+pub(crate) fn paint_icon(p: &egui::Painter, r: egui::Rect) {
+    let id = egui::Id::NULL.with_salt(egui::IdSalt::new("riser_icon"));
+    let texture = p.ctx().data(|d| d.get_temp::<egui::TextureHandle>(id)).or_else(|| {
+        let picture = image::load_from_memory_with_format(ICON, image::ImageFormat::Png).ok()?.to_rgba8();
+        let size = [picture.width() as usize, picture.height() as usize];
+        let texture =
+            p.ctx().load_texture("riser_icon", egui::ColorImage::from_rgba_unmultiplied(size, picture.as_raw()), egui::TextureOptions::LINEAR);
+        p.ctx().data_mut(|d| d.insert_temp(id, texture.clone()));
+        Some(texture)
+    });
+    if let Some(texture) = texture {
+        let side = r.width().min(r.height());
+        let square = egui::Rect::from_center_size(r.center(), vec2(side, side));
+        p.image(texture.id(), square, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), egui::Color32::WHITE);
+    }
+}
+
+/// RISER's icon, 128 px (`assets/riser-icon-128.png`; ATTRIBUTION.md).
+const ICON: &[u8] = include_bytes!("../assets/riser-icon-128.png");
 
 fn body(app: &mut MailApp, ui: &mut Ui, now: f64) {
     let t = Tokens::get(ui.ctx());

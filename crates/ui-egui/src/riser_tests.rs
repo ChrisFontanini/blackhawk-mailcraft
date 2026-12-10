@@ -464,3 +464,82 @@ fn an_entry_without_a_refresh_token_is_passed_over_for_the_sessions_newest() {
     app.graph_tokens.clear();
     assert_eq!(account_refresh(&app, account).as_deref(), Some("store-refresh"));
 }
+
+#[test]
+fn the_panes_width_is_the_owners_within_what_the_mail_view_leaves() {
+    // Nothing (or nonsense) kept: the width it starts at.
+    for saved in [0.0, -5.0, f32::NAN, f32::INFINITY] {
+        assert_eq!(pane_width(saved, 1400.0), (PANE_WIDTH, 1400.0 - 520.0));
+    }
+    assert_eq!(pane_width(500.0, 1400.0).0, 500.0);
+    assert_eq!(pane_width(2000.0, 1400.0).0, 880.0, "never more than leaves the mail its room");
+    assert_eq!(pane_width(100.0, 1400.0).0, PANE_MIN);
+    assert_eq!(pane_width(500.0, 600.0), (PANE_MIN, PANE_MIN), "a narrow window: the narrowest pane");
+}
+
+/// The pane is docked at the right edge of the mail view, beside the reading pane (which gives
+/// it room, never under it), at the width kept in `ui.json`; its ✕ closes it, and opened again it
+/// comes back docked at the same width.
+#[test]
+fn the_pane_docks_at_the_right_of_the_reading_pane_and_its_x_closes_it() {
+    let (mut app, _, _, _) = app();
+    app.ui.riser_width = 420.0;
+    let mut h = window(app);
+    assert!(h.state().hit.rect("riserPane", 0).is_none(), "not until it is opened");
+    h.state_mut().execute(COMMAND, json!({})).unwrap();
+    h.run_steps(4);
+    let pane = h.state().hit.rect("riserPane", 0).expect("docked");
+    assert!((pane.width() - 420.0).abs() < 2.0, "{pane:?}");
+    assert!(pane.right() > 1380.0, "at the right edge: {pane:?}");
+    // The reading pane ends where the pane starts: the subject it shows is left of the pane.
+    let subject = h.get_all_by_label("Quote for Warehouse B").map(|n| n.rect()).filter(|r| r.right() <= pane.left() + 1.0).count();
+    assert!(subject >= 1, "the list and the reading pane keep to the left of the pane");
+    h.get_by_label("✕").click();
+    h.run_steps(3);
+    assert!(!h.state().riser.open && h.state().hit.rect("riserPane", 0).is_none());
+    h.state_mut().execute(COMMAND, json!({})).unwrap();
+    h.run_steps(4);
+    let again = h.state().hit.rect("riserPane", 0).expect("docked again");
+    assert!((again.width() - 420.0).abs() < 2.0, "{again:?}");
+    assert!((h.state().ui.riser_width - 420.0).abs() < 2.0);
+}
+
+/// Shots of the mail view with the pane docked, untracked (the picker) and tracked, in light and
+/// dark, with the ribbon's Track in RISER button, when `MAILCRAFT_SHOTS_DIR` says where.
+#[test]
+fn shots_of_the_docked_pane() {
+    let Ok(dir) = std::env::var("MAILCRAFT_SHOTS_DIR") else { return };
+    for theme in ["light", "dark"] {
+        for tracked in [false, true] {
+            let (mut app, _, _, jobs) = app();
+            // The tracked shots show the classic ribbon, with the button's label under its icon.
+            app.ui.ribbon_mode = if tracked { crate::ribbon::Mode::Classic } else { crate::ribbon::Mode::Simplified };
+            app.ui.theme = if theme == "dark" { crate::theme::Appearance::Dark } else { crate::theme::Appearance::Light };
+            let mut h = window(app);
+            h.state_mut().execute(COMMAND, json!({})).unwrap();
+            h.run_steps(3);
+            reply(&jobs, &Call::WhoAmI, Ok(Answer::WhoAmI(who(EMAIL))));
+            h.run_steps(3);
+            let status_now = if tracked {
+                Status { tracked: true, activity: Some(ACTIVITY.into()), can_untrack: true, regarding: Some(regarding(Some("Warehouse B"))) }
+            } else {
+                untracked()
+            };
+            reply(&jobs, &status("<a1@mail.example.org>"), Ok(Answer::Status(status_now)));
+            h.run_steps(3);
+            if !tracked {
+                reply(&jobs, &Call::Targets, Ok(Answer::Targets(targets())));
+                h.run_steps(3);
+                choose_table(h.state_mut(), "opportunity");
+                h.run_steps(3);
+                let first = Call::Records { entity: "opportunity".into(), search: String::new(), page: 1 };
+                reply(&jobs, &first, Ok(Answer::Records(page(&[(RECORD, "Warehouse B"), (OTHER, "Warehouse C")], 1, 2))));
+                h.run_steps(3);
+                choose_record(h.state_mut(), RECORD);
+            }
+            h.run_steps(6);
+            let state = if tracked { "tracked" } else { "untracked" };
+            h.render().unwrap().save(std::path::Path::new(&dir).join(format!("riser-{state}-{theme}.png"))).unwrap();
+        }
+    }
+}
