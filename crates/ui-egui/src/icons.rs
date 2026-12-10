@@ -465,6 +465,10 @@ impl Pen<'_> {
 /// `c` (a disabled button, the module bar), every part is drawn in `c`. Below 16 pt a few icons
 /// leave out the detail that would not hold at that size.
 pub fn paint(p: &Painter, r: Rect, name: &str, c: Color32, accent: Color32) {
+    #[cfg(feature = "riser")]
+    if name == "riser" {
+        return crate::riser::paint_icon(p, r);
+    }
     let Some(pen) = Pen::new(p, r, c, accent) else { return };
     let t = crate::theme::Tokens::get(p.ctx());
     let mono = c == accent;
