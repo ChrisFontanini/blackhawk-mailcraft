@@ -1,0 +1,465 @@
+# The Blackhawk build (BLACKHAWK.md): once a day, and by hand, follow upstream's release tags.
+#
+# When upstream (UCSLabs/mailcraft) has a vX.Y.Z tag that has no Blackhawk release yet (or `force`
+# is ticked: a Blackhawk-only rebuild of the same upstream version), the patch stack on the
+# `blackhawk` branch is replayed onto that tag, checked (`cargo xtask ci` and the riser feature's
+# clippy and tests), built into a Windows MSI with the riser feature and Blackhawk's settings, and
+# released here as "MailCraft for Blackhawk X.Y.P" with SHA256SUMS.txt and its signature by
+# Blackhawk's release key. Only then is the replayed stack pushed to `blackhawk`, with the release
+# tag, in one push that fails if the branch moved meanwhile. When the stack doesn't apply, or any
+# step fails, nothing is released or pushed, and one open issue labelled `sync-failed` says where.
+#
+# The shape is release.yml's and package.yml's: the jobs that compile or run what was compiled
+# hold no secret; the job that signs and publishes takes what they made by digest
+# (packaging/ci/handoff.sh), signs with the runner's OpenSSL (packaging/sign-sums.sh) and runs
+# nothing built here (`cargo xtask workflows` checks it). Upstream's own workflows are kept
+# disabled in this repository (the `guard` and `report` jobs).
+
+name: Blackhawk
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Release even if upstream's newest tag has a Blackhawk release (a Blackhawk-only rebuild)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: blackhawk
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  RUST_TOOLCHAIN: "1.98.1"
+  UPSTREAM_REPO: UCSLabs/mailcraft
+  UPSTREAM_URL: https://github.com/UCSLabs/mailcraft
+  WIX_VERSION: "5.0.2"
+
+jobs:
+  # Upstream's workflows come with every rebase; none of them may run here (a release tag would
+  # start upstream's release workflow). Disables every workflow but this one.
+  guard:
+    name: Keep upstream's workflows off
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: write # to disable workflows
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/blackhawk
+      - name: Disable every other workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/blackhawk/sync.sh workflows-off
+
+  # What to make: upstream's newest tag, the stack's base, the version; the stack replayed onto the
+  # tag and the release commit, handed on as a git bundle. Builds xtask only (the catalogue, the
+  # version); holds no secret.
+  plan:
+    name: Plan and rebase
+    needs: [guard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      skip: ${{ steps.plan.outputs.skip }}
+      upstream: ${{ steps.plan.outputs.upstream }}
+      base: ${{ steps.plan.outputs.base }}
+      head: ${{ steps.plan.outputs.head }}
+      version: ${{ steps.plan.outputs.version }}
+      conflicts: ${{ steps.rebase.outputs.conflicts }}
+      tip: ${{ steps.release.outputs.tip }}
+      release: ${{ steps.release.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: blackhawk
+          fetch-depth: 0
+      - id: plan
+        name: Upstream's newest tag and the Blackhawk version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force == true }}
+        run: bash .github/blackhawk/sync.sh plan
+      - if: steps.plan.outputs.skip == 'false'
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (no releases; pinned by hash) # zizmor: ignore[ref-version-mismatch]
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - id: rebase
+        name: Replay the patch stack onto the new tag
+        if: steps.plan.outputs.skip == 'false' && steps.plan.outputs.upstream != steps.plan.outputs.base
+        env:
+          BASE: ${{ steps.plan.outputs.base }}
+          UPSTREAM: ${{ steps.plan.outputs.upstream }}
+        run: bash .github/blackhawk/sync.sh rebase "$BASE" "$UPSTREAM"
+      - name: Stop when the stack doesn't apply
+        if: steps.rebase.outputs.conflict == 'true'
+        run: |
+          echo "::error::the patch stack doesn't apply to the new tag (the run's issue says where)"
+          exit 1
+      - id: release
+        name: The release commit
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          UPSTREAM: ${{ steps.plan.outputs.upstream }}
+        run: bash .github/blackhawk/sync.sh release "$VERSION" "$UPSTREAM"
+      - name: Bundle the stack and the release commit
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          UPSTREAM: ${{ steps.plan.outputs.upstream }}
+          TIP: ${{ steps.release.outputs.tip }}
+          RELEASE: ${{ steps.release.outputs.release }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/stack"
+          git update-ref refs/heads/tip "$TIP"
+          git update-ref refs/heads/release "$RELEASE"
+          git bundle create "$RUNNER_TEMP/stack/stack.bundle" refs/heads/tip refs/heads/release "^refs/upstream-tags/$UPSTREAM"
+          { echo "### MailCraft for Blackhawk"; echo; git log --format='- %h %s' "refs/upstream-tags/$UPSTREAM..$RELEASE"; } >>"$GITHUB_STEP_SUMMARY"
+      - if: steps.plan.outputs.skip == 'false'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stack
+          path: ${{ runner.temp }}/stack/stack.bundle
+          if-no-files-found: error
+          retention-days: 7
+
+  # `cargo xtask ci` on the replayed stack (the upstream build), then the riser feature's clippy
+  # and the whole test suite with it. No secret.
+  ci:
+    name: CI
+    needs: [plan]
+    if: needs.plan.outputs.skip == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: refs/tags/${{ needs.plan.outputs.upstream }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stack
+          path: ${{ runner.temp }}/stack
+      - name: Check out the replayed stack
+        env:
+          TIP: ${{ needs.plan.outputs.tip }}
+        run: |
+          git fetch --quiet --no-tags "$RUNNER_TEMP/stack/stack.bundle" refs/heads/tip
+          [ "$(git rev-parse FETCH_HEAD)" = "$TIP" ] || { echo "::error::the bundle's stack isn't $TIP"; exit 1; }
+          git checkout --quiet --detach FETCH_HEAD
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (no releases; pinned by hash) # zizmor: ignore[ref-version-mismatch]
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-nextest@0.9.150,cargo-deny@0.20.2
+      - name: Linux build dependencies
+        run: .github/scripts/apt-mirrors.sh && sudo apt-get install -y libxkbcommon-dev libwayland-dev libgtk-3-dev
+      # Upstream's `cargo xtask workflows` rules are upstream's release process (newer ones: a
+      # release started by hand on main by an allow-listed maintainer, which a scheduled release
+      # can't be). So they check upstream's workflows, and zizmor (below) checks this one.
+      - name: cargo xtask ci
+        run: |
+          mv .github/workflows/blackhawk.yml "$RUNNER_TEMP/blackhawk.yml"
+          trap 'mv "$RUNNER_TEMP/blackhawk.yml" .github/workflows/blackhawk.yml' EXIT
+          cargo run --locked --package xtask -- ci
+      - name: zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.31.0
+          inputs: .github/workflows/blackhawk.yml
+          advanced-security: false
+      - name: Clippy with the riser feature
+        run: cargo clippy --locked --workspace --all-targets --features mailcraft/riser -- -D warnings
+      - name: Tests with the riser feature
+        run: cargo nextest run --locked --workspace --features mailcraft/riser --no-fail-fast
+
+  # The MSI: the release commit built with the riser feature and Blackhawk's settings (public
+  # identifiers, not secrets), packaged as "MailCraft for Blackhawk", unsigned (no Authenticode),
+  # then installed, checked and uninstalled. No secret.
+  windows:
+    name: Windows MSI
+    needs: [plan]
+    if: needs.plan.outputs.skip == 'false'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      digest: ${{ steps.seal.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: refs/tags/${{ needs.plan.outputs.upstream }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stack
+          path: ${{ runner.temp }}/stack
+      - name: Check out the release commit
+        shell: bash
+        env:
+          RELEASE: ${{ needs.plan.outputs.release }}
+        run: |
+          git fetch --quiet --no-tags "$RUNNER_TEMP/stack/stack.bundle" refs/heads/release
+          [ "$(git rev-parse FETCH_HEAD)" = "$RELEASE" ] || { echo "::error::the bundle's release commit isn't $RELEASE"; exit 1; }
+          git checkout --quiet --detach FETCH_HEAD
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (no releases; pinned by hash) # zizmor: ignore[ref-version-mismatch]
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: x86_64-pc-windows-msvc
+      # As package.yml installs it: each package by exact version, checked against its pinned SHA-256.
+      - name: Install WiX and its dialog and shell extensions
+        shell: pwsh
+        run: |
+          $pins = @{
+            'wix'                    = 'f30ef0c74e2a986126539c5780be93ac24e8136eaf723b1937b26272703ae173'
+            'wixtoolset.ui.wixext'   = '5ef2c707614b9f70b6bbadd2d4abcb4124efee215e9b16bfbc80113079a604c7'
+            'wixtoolset.util.wixext' = 'dda1cc1b4d3b2305b1246f167c6af6fcded5000be84b3bbff3dda4f442bf4740'
+          }
+          if ($env:WIX_VERSION -ne '5.0.2') { throw "the pinned hashes are for WiX 5.0.2, not $env:WIX_VERSION" }
+          $dir = Join-Path $env:RUNNER_TEMP 'wix-nupkg'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          foreach ($id in $pins.Keys) {
+            $file = Join-Path $dir "$id.$env:WIX_VERSION.nupkg"
+            Invoke-WebRequest -Uri "https://api.nuget.org/v3-flatcontainer/$id/$env:WIX_VERSION/$id.$env:WIX_VERSION.nupkg" -OutFile $file
+            $got = (Get-FileHash -Algorithm SHA256 -Path $file).Hash.ToLowerInvariant()
+            if ($got -ne $pins[$id]) { throw "$id $env:WIX_VERSION does not match its pinned sha256 (got $got)" }
+          }
+          dotnet tool install --global wix --version $env:WIX_VERSION --add-source $dir
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet tool install wix failed' }
+          wix extension add -g "WixToolset.UI.wixext/$env:WIX_VERSION" "WixToolset.Util.wixext/$env:WIX_VERSION"
+          if ($LASTEXITCODE -ne 0) { throw 'wix extension add failed' }
+      - name: Build and package
+        shell: pwsh
+        env:
+          MAILCRAFT_MS_CLIENT_ID: b87f26c8-e85f-4437-adc3-fd80945e0e0b
+          MAILCRAFT_RISER_URL: https://riser.blackhawksprinklers.com
+          MAILCRAFT_RISER_SCOPE: api://eaf19e5f-8c09-476d-86ea-0b38e5ecd387/access_as_user
+          MAILCRAFT_RISER_TENANT: blackhawksprinklers.com
+          MAILCRAFT_REPORT_URL: none
+          MAILCRAFT_RELEASE_KEYS: pX1yXVrBhqNed09vLXPa0c1wBFhYBGP8lDjMhG1uAlM=,KkK4zdaDC0A0gAwaFrhEdgjnqQ3s9VAtWwqYDLL6B0M=
+        run: ./packaging/windows/package.ps1 -Arch x64 -Edition blackhawk -Features mailcraft/riser
+      # The settings reached the program, and upstream's update source and keys didn't.
+      - name: The program carries Blackhawk's settings
+        shell: pwsh
+        run: |
+          $exe = 'target/x86_64-pc-windows-msvc/release/mailcraft.exe'
+          $text = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($exe))
+          $want = @('b87f26c8-e85f-4437-adc3-fd80945e0e0b', 'https://riser.blackhawksprinklers.com', 'api://eaf19e5f-8c09-476d-86ea-0b38e5ecd387/access_as_user',
+            'pX1yXVrBhqNed09vLXPa0c1wBFhYBGP8lDjMhG1uAlM=', 'KkK4zdaDC0A0gAwaFrhEdgjnqQ3s9VAtWwqYDLL6B0M=', 'https://github.com/ChrisFontanini/blackhawk-mailcraft')
+          $refused = @('mailcraft.work/api/report', '6e83816e-f26c-455a-9253-494b784e61fa')
+          foreach ($w in $want) { if (-not $text.Contains($w)) { throw "mailcraft.exe lacks $w" } }
+          foreach ($r in $refused) { if ($text.Contains($r)) { throw "mailcraft.exe carries upstream's $r" } }
+          Write-Output 'mailcraft.exe carries Blackhawk''s settings and none of upstream''s'
+      - name: Install, check and uninstall the MSI
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          $msi = (Get-Item "dist/release/mailcraft-$env:VERSION-windows-x64.msi").FullName
+          $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$msi`"", '/qn', '/norestart', '/l*v', "$env:RUNNER_TEMP\install.log") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\install.log" -Tail 60; throw "install failed ($($p.ExitCode))" }
+          $dir = Join-Path $env:ProgramFiles 'MailCraft for Blackhawk'
+          foreach ($f in 'mailcraft-blackhawk.exe', 'mailcraft-cli.exe') { if (-not (Test-Path (Join-Path $dir $f))) { throw "$f missing in $dir" } }
+          $said = & (Join-Path $dir 'mailcraft-cli.exe') --version
+          if ($said -ne "mailcraft-cli $env:VERSION") { throw "mailcraft-cli --version said '$said'" }
+          $entry = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object { $_.DisplayName -eq 'MailCraft for Blackhawk' }
+          if (-not $entry) { throw 'no installed-programs entry named MailCraft for Blackhawk' }
+          $entry | Format-List DisplayName, DisplayVersion, Publisher, PSChildName
+          if ($entry.DisplayVersion -ne $env:VERSION) { throw "installed as $($entry.DisplayVersion)" }
+          $paths = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft-blackhawk.exe'
+          if ((Get-ItemProperty $paths).'(default)' -ne (Join-Path $dir 'mailcraft-blackhawk.exe')) { throw 'the App Paths entry the program looks for is not its own' }
+          if (-not (Get-ItemProperty 'HKLM:\SOFTWARE\RegisteredApplications').'MailCraft for Blackhawk') { throw 'MailCraft for Blackhawk is not offered as a mail program' }
+          if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft.exe') { throw "the MSI registered upstream's App Paths entry" }
+          $p = Start-Process msiexec.exe -ArgumentList @('/x', $entry.PSChildName, '/qn', '/norestart') -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "uninstall failed ($($p.ExitCode))" }
+          if (Test-Path (Join-Path $dir 'mailcraft-blackhawk.exe')) { throw 'uninstall left mailcraft-blackhawk.exe behind' }
+      # Only the MSI is released (it is what updates itself): the portable zip stays here.
+      - name: Hand the MSI on by digest
+        id: seal
+        shell: bash
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          mkdir -p handoff
+          mv "dist/release/mailcraft-$VERSION-windows-x64.msi" handoff/
+          echo "digest=$(bash packaging/ci/handoff.sh seal handoff blackhawk-windows-x64)" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blackhawk-windows-x64
+          path: handoff/
+          if-no-files-found: error
+          retention-days: 30
+
+  # Signs the checksums with Blackhawk's release key, pushes the replayed stack and the release tag
+  # in one push, and makes the release. Builds and runs nothing made here.
+  publish:
+    name: Sign, push and release
+    needs: [plan, ci, windows]
+    runs-on: ubuntu-24.04
+    environment: blackhawk-release
+    permissions:
+      contents: write # to make the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: blackhawk
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: blackhawk-windows-x64
+          path: dist
+      - name: The MSI is the one the Windows job made
+        env:
+          DIGEST: ${{ needs.windows.outputs.digest }}
+        run: bash packaging/ci/handoff.sh check dist "blackhawk-windows-x64=$DIGEST"
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum -- * | tee SHA256SUMS.txt
+      - name: Sign the checksums
+        env:
+          MAILCRAFT_RELEASE_KEY: ${{ secrets.MAILCRAFT_RELEASE_KEY }}
+        run: packaging/sign-sums.sh dist
+      - name: The signature is one the program takes
+        env:
+          MAILCRAFT_RELEASE_KEYS: pX1yXVrBhqNed09vLXPa0c1wBFhYBGP8lDjMhG1uAlM=,KkK4zdaDC0A0gAwaFrhEdgjnqQ3s9VAtWwqYDLL6B0M=
+        run: bash .github/blackhawk/sync.sh verify-sums dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stack
+          path: ${{ runner.temp }}/stack
+      # Upstream's tag with its history (the push sends what this repository lacks), then the
+      # replayed stack and the release commit from the bundle, by the hashes plan gave.
+      - name: The stack and the release commit
+        env:
+          UPSTREAM: ${{ needs.plan.outputs.upstream }}
+          TIP: ${{ needs.plan.outputs.tip }}
+          RELEASE: ${{ needs.plan.outputs.release }}
+        run: |
+          git fetch --quiet --no-tags "$UPSTREAM_URL" "+refs/tags/$UPSTREAM:refs/upstream-tags/$UPSTREAM"
+          git fetch --quiet --no-tags "$RUNNER_TEMP/stack/stack.bundle" "+refs/heads/tip:refs/sync/tip" "+refs/heads/release:refs/sync/release"
+          [ "$(git rev-parse refs/sync/tip)" = "$TIP" ] && [ "$(git rev-parse refs/sync/release)" = "$RELEASE" ] || { echo "::error::the bundle isn't what plan made"; exit 1; }
+      # The deploy key (write access, this repository only): GITHUB_TOKEN may not push commits
+      # that change workflow files, and every upstream release has some. One atomic push: the tag
+      # and the branch, the branch only if it is still where plan found it.
+      - name: Push the release tag and the replayed stack
+        env:
+          DEPLOY_KEY: ${{ secrets.BLACKHAWK_DEPLOY_KEY }}
+          HEAD_SHA: ${{ needs.plan.outputs.head }}
+          TIP: ${{ needs.plan.outputs.tip }}
+          RELEASE: ${{ needs.plan.outputs.release }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          [ -n "$DEPLOY_KEY" ] || { echo "::error::the BLACKHAWK_DEPLOY_KEY secret isn't set"; exit 1; }
+          key="$RUNNER_TEMP/deploy-key"
+          known="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$DEPLOY_KEY" >"$key")
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >"$known"
+          GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known" \
+            git push --atomic --force-with-lease="refs/heads/blackhawk:$HEAD_SHA" "git@github.com:$GITHUB_REPOSITORY.git" \
+            "$TIP:refs/heads/blackhawk" "$RELEASE:refs/tags/v$VERSION"
+      - name: Make the release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          UPSTREAM: ${{ needs.plan.outputs.upstream }}
+          TIP: ${{ needs.plan.outputs.tip }}
+        run: |
+          {
+            echo "MailCraft $UPSTREAM with Blackhawk's patch stack ([BLACKHAWK.md](https://github.com/$GITHUB_REPOSITORY/blob/blackhawk/BLACKHAWK.md)): Track in RISER, and updates from this repository's releases alone."
+            echo
+            echo "- What changed upstream: [MailCraft $UPSTREAM]($UPSTREAM_URL/releases/tag/$UPSTREAM)"
+            echo "- Built from \`${TIP:0:12}\` on \`blackhawk\`; the tag adds the commit that sets the version."
+            echo "- The MSI is not Authenticode-signed. MailCraft for Blackhawk installs an update only when SHA256SUMS.txt.sig verifies by Blackhawk's release key."
+          } >"$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title "MailCraft for Blackhawk $VERSION" --notes-file "$RUNNER_TEMP/notes.md" -- *
+          { echo "Released **MailCraft for Blackhawk $VERSION** (MailCraft $UPSTREAM)."; echo; sed 's/^/    /' SHA256SUMS.txt; } >>"$GITHUB_STEP_SUMMARY"
+
+  # A failure, or a conflict: one open issue labelled `sync-failed`, opened or commented on. A
+  # release: that issue closed, and upstream's workflows that the push brought in turned off.
+  report:
+    name: Report
+    needs: [guard, plan, ci, windows, publish]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: write # to disable workflows and cancel their runs
+      issues: write # to open, comment on and close the sync-failed issue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: needs.publish.result == 'success'
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/blackhawk
+      - name: Keep upstream's workflows off
+        if: needs.publish.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TIP: ${{ needs.plan.outputs.tip }}
+          RELEASE: ${{ needs.plan.outputs.release }}
+        run: bash .github/blackhawk/sync.sh workflows-off "$TIP" "$RELEASE"
+      - name: Open or update the sync-failed issue
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UPSTREAM: ${{ needs.plan.outputs.upstream }}
+          BASE: ${{ needs.plan.outputs.base }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          CONFLICTS: ${{ needs.plan.outputs.conflicts }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          failed="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled")
+              | "- [\(.name)](\(.html_url)): \([.steps[]? | select(.conclusion == "failure" or .conclusion == "cancelled") | .name] | if length == 0 then "(before its steps)" else join(", ") end)"')"
+          {
+            echo "The Blackhawk sync of upstream ${UPSTREAM:-(unknown)} (stack on ${BASE:-?}, version ${VERSION:-?}) failed: nothing was released and \`blackhawk\` was not pushed."
+            echo
+            echo "Run: $run_url"
+            echo
+            echo "${failed:-"- (no failed job found; see the run)"}"
+            if [ -n "$CONFLICTS" ]; then echo; echo "$CONFLICTS"; fi
+            echo
+            echo "Fix it on \`blackhawk\` (BLACKHAWK.md, \"When the sync fails\"), then run the workflow by hand. A release closes this issue."
+          } >"$RUNNER_TEMP/issue.md"
+          gh label create sync-failed --color B60205 --description "The Blackhawk sync workflow failed" --force
+          number="$(gh issue list --label sync-failed --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "Blackhawk sync failed" --label sync-failed --body-file "$RUNNER_TEMP/issue.md"
+          fi
+      - name: Close the sync-failed issue
+        if: needs.publish.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          gh issue list --label sync-failed --state open --json number --jq '.[].number' | while read -r number; do
+            gh issue close "$number" --comment "Released MailCraft for Blackhawk $VERSION."
+          done
