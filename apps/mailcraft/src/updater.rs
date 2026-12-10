@@ -24,8 +24,11 @@ pub const POLICY_FILE: &str = "/Library/Application Support/MailCraft/no-automat
 pub const POLICY_FILE: &str = "/etc/mailcraft/no-automatic-updates";
 
 /// On Windows: `DisableAutomaticUpdates`, a DWORD other than 0 under this key of the machine's.
-#[cfg(target_os = "windows")]
+#[cfg(all(target_os = "windows", not(feature = "riser")))]
 pub const POLICY_KEY: &str = r"Software\Policies\MailCraft";
+/// The Blackhawk build's own (packaging/windows/blackhawk.wxi): a policy for one never turns the other off.
+#[cfg(all(target_os = "windows", feature = "riser"))]
+pub const POLICY_KEY: &str = r"Software\Policies\MailCraft for Blackhawk";
 #[cfg(target_os = "windows")]
 pub const POLICY_VALUE: &str = "DisableAutomaticUpdates";
 

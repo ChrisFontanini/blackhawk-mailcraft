@@ -119,19 +119,25 @@ pub fn found() -> Install {
     }
 }
 
-/// Where the `.msi` says it put `mailcraft.exe` (its App Paths entry); the portable `.zip`
+/// Where the `.msi` says it put the program (its App Paths entry); the portable `.zip`
 /// registers nothing.
 #[cfg(target_os = "windows")]
 fn registered_path() -> Option<std::path::PathBuf> {
     use winreg::RegKey;
     use winreg::enums::{HKEY_LOCAL_MACHINE, KEY_READ};
-    let key = RegKey::predef(HKEY_LOCAL_MACHINE)
-        .open_subkey_with_flags(r"Software\Microsoft\Windows\CurrentVersion\App Paths\mailcraft.exe", KEY_READ)
-        .ok()?;
+    let key = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(APP_PATHS, KEY_READ).ok()?;
     let path: String = key.get_value("").ok()?;
     let path = path.trim().trim_matches('"');
     (!path.is_empty()).then(|| std::path::PathBuf::from(path))
 }
+
+/// The `.msi`'s App Paths entry, named after the program it installs.
+#[cfg(all(target_os = "windows", not(feature = "riser")))]
+const APP_PATHS: &str = r"Software\Microsoft\Windows\CurrentVersion\App Paths\mailcraft.exe";
+/// The Blackhawk build's `.msi` installs `mailcraft-blackhawk.exe` (packaging/windows/blackhawk.wxi),
+/// so that each build finds its own entry when both are installed.
+#[cfg(all(target_os = "windows", feature = "riser"))]
+const APP_PATHS: &str = r"Software\Microsoft\Windows\CurrentVersion\App Paths\mailcraft-blackhawk.exe";
 
 /// An `.msi` copy is the one the installer registered: the program is the file it names.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
