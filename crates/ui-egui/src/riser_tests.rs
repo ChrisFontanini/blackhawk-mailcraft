@@ -464,3 +464,21 @@ fn an_entry_without_a_refresh_token_is_passed_over_for_the_sessions_newest() {
     app.graph_tokens.clear();
     assert_eq!(account_refresh(&app, account).as_deref(), Some("store-refresh"));
 }
+
+/// A single-tenant registration refuses `/common` (AADSTS50194): the RISER token is asked for at
+/// the directory the account's sign-in named, unless the account's settings name one themselves.
+#[test]
+fn the_riser_token_is_asked_for_at_the_accounts_own_directory() {
+    let tenant = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
+    let (mut app, account, _, jobs) = app();
+    app.tokens.insert(account, Tokens { refresh: "account-refresh".into(), tenant: tenant.into(), ..Default::default() });
+    app.execute(COMMAND, json!({})).unwrap();
+    drive(&mut app, NOW);
+    let job = reply(&jobs, &Call::WhoAmI, Ok(Answer::WhoAmI(who(EMAIL))));
+    assert_eq!(job.oauth.tenant, tenant);
+    // Settings that name a directory keep it; a tenant that can't be one is not taken.
+    let named = with_tenant(&app, account, mailcraft_model::OAuth { tenant: "contoso.example".into(), ..Default::default() });
+    assert_eq!(named.tenant, "contoso.example");
+    app.tokens.get_mut(&account).unwrap().tenant = "a/../b".into();
+    assert_eq!(with_tenant(&app, account, mailcraft_model::OAuth::default()).tenant, "");
+}

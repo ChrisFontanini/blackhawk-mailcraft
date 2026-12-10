@@ -407,3 +407,35 @@ fn only_microsofts_code_is_logged_of_a_refusal() {
     assert_eq!(code_of(&bare), "refused, no AADSTS code");
     assert_eq!(code_of(&NetError::ConsentNeeded("AADSTS65001".into())), "AADSTS65001");
 }
+
+/// A stand-in token endpoint that, like Microsoft's for a single-tenant registration, refuses
+/// `/common` with AADSTS50194 and answers at the directory's own path: the token for RISER is
+/// had once the account's directory is named, and minting at `/common` is a refused sign-in.
+#[test]
+fn a_single_tenant_registration_is_minted_at_its_directory() {
+    let tenant = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
+    let fake = FakeHttp::start(move |_, request| {
+        if request.starts_with(&format!("POST /{tenant}/oauth2/v2.0/token ")) {
+            json_answer("200 OK", r#"{"token_type":"Bearer","access_token":"riser-access","refresh_token":"rotated","expires_in":3600}"#)
+        } else {
+            json_answer(
+                "400 Bad Request",
+                r#"{"error":"invalid_request","error_description":"AADSTS50194: Application is not configured as a multi-tenant application.","error_codes":[50194]}"#,
+            )
+        }
+    });
+    let oauth = |tenant: &str| mailcraft_model::OAuth { client_id: "client".into(), tenant: tenant.into(), ..Default::default() };
+    let at = |oauth: &mailcraft_model::OAuth| Endpoints {
+        token: fake.url(&format!("/{}/oauth2/v2.0/token", oauth.tenant)),
+        ..Endpoints::for_resource(oauth, Resource::Graph)
+    };
+    let common = oauth("common");
+    let refused = mint_at(&at(&common), "api://riser/access_as_user", &common, "refresh").unwrap_err();
+    assert_eq!((code_of(&refused), token_failure(&refused)), ("AADSTS50194".to_string(), Failure::SignInOver));
+    let own = oauth(tenant);
+    let tokens = mint_at(&at(&own), "api://riser/access_as_user", &own, "refresh").unwrap();
+    assert_eq!((tokens.access.as_str(), tokens.refresh.as_str()), ("riser-access", "rotated"));
+    assert!(fake.request(1).contains("scope=api%3A%2F%2Friser%2Faccess_as_user%20offline_access"), "{}", fake.request(1));
+    // The token endpoint asked for an account whose directory is named is that directory's.
+    assert!(Endpoints::for_resource(&own, Resource::Graph).token.ends_with(&format!("/{tenant}/oauth2/v2.0/token")));
+}
