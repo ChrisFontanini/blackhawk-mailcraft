@@ -144,7 +144,10 @@ Run workflow; tick **force** for a Blackhawk-only rebuild of the same upstream v
 The translations are generated, so the replay leaves each commit's changes to
 `crates/i18n/po` out, even where they conflict, and adds one commit at the top ("Carry the
 Blackhawk build's texts into the vX.Y.Z catalogue"): upstream's catalogue, the entries the stack
-had added, regenerated with `cargo xtask i18n`. Any other conflict stops the run.
+had added, regenerated with `cargo xtask i18n`. Upstream's `.github/dependabot.yml` goes the
+same way: left out of every commit, then removed by a commit of its own at the top, because this
+build takes its dependencies from upstream's releases and Dependabot's weekly pull requests
+against `blackhawk` aren't wanted. Any other conflict stops the run.
 
 The push uses a deploy key (`BLACKHAWK_DEPLOY_KEY`): GitHub refuses pushes made with the
 workflow's own token when they change workflow files, and every upstream release changes some.
