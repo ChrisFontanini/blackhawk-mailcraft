@@ -713,7 +713,8 @@ pub(crate) fn dock(app: &mut MailApp, ui: &mut Ui) {
         app.hit.rect("ribbonBand", 0).map_or((0.0, 0.0), |sheet| ((area.right() - sheet.right()).max(0.0), (area.top() - sheet.bottom()).max(0.0)));
     let (width, max) = pane_width(app.ui.riser_width, ui.available_width());
     let margin = egui::Margin { left: gap as i8, right: right as i8, top: 0, bottom: 0 };
-    let frame = egui::Frame::NONE.fill(t.surface).stroke(egui::Stroke::new(1.0, t.border)).inner_margin(egui::Margin::same(12)).outer_margin(margin);
+    // The reading pane's fill, and like it no border: both fills start on the same row.
+    let frame = egui::Frame::NONE.fill(t.surface).inner_margin(egui::Margin::same(12)).outer_margin(margin);
     let now = crate::now_ms();
     let mut closed = false;
     let shown =
