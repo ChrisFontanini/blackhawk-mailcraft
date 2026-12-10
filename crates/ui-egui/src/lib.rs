@@ -1190,6 +1190,9 @@ pub struct UiState {
     /// The message list's height with the reading pane at the bottom, as the owner dragged it
     /// (#1372; 0: a share of the window's height).
     pub list_height: f32,
+    /// The Track in RISER pane's width, as the owner dragged it (the Blackhawk build).
+    #[cfg(feature = "riser")]
+    pub riser_width: f32,
     /// Send/Receive Progress's width, and the height of its list of accounts (0: as tall as what
     /// it lists, up to a limit), as the owner dragged them (#145).
     pub sync_panel_width: f32,
@@ -1322,6 +1325,8 @@ impl Default for UiState {
             folder_pane_width: 230.0,
             list_width: 380.0,
             list_height: 0.0,
+            #[cfg(feature = "riser")]
+            riser_width: riser::PANE_WIDTH,
             sync_panel_width: sync_panel::WIDTH,
             sync_panel_height: 0.0,
             collapsed_folders: Vec::new(),
