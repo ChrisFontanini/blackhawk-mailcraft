@@ -314,7 +314,11 @@ mod toasts {
 
     /// What the `.msi`'s Start menu shortcut tells Windows the program is (its
     /// `System.AppUserModel.ID`, `packaging/windows/mailcraft.wxs`).
+    #[cfg(not(feature = "riser"))]
     pub const APP_ID: &str = "MailCraft.MailCraft";
+    /// The Blackhawk build's shortcut names its own (packaging/windows/blackhawk.wxi).
+    #[cfg(feature = "riser")]
+    pub const APP_ID: &str = "Blackhawk.MailCraft";
     /// How many toasts are kept, so that a click on one is still heard.
     const KEPT: usize = 50;
 
