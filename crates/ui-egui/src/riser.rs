@@ -258,19 +258,6 @@ fn session_refresh(app: &MailApp, account: Id) -> Option<&str> {
     [app.tokens.get(&account), app.graph_tokens.get(&account)].into_iter().flatten().map(|t| t.refresh.as_str()).find(|r| !r.is_empty())
 }
 
-/// `oauth` with the account's directory when its settings name none: the one its sign-in named
-/// (the identity token's `tid`), so the RISER token is asked for where the account signs in. A
-/// single-tenant registration refuses `/common` (AADSTS50194).
-fn with_tenant(app: &MailApp, account: Id, mut oauth: mailcraft_model::OAuth) -> mailcraft_model::OAuth {
-    let named = |t: &&str| !t.is_empty() && t.len() <= 100 && t.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.'));
-    if oauth.tenant.trim().is_empty()
-        && let Some(tenant) = [app.tokens.get(&account), app.graph_tokens.get(&account)].into_iter().flatten().map(|t| t.tenant.trim()).find(named)
-    {
-        oauth.tenant = tenant.to_string();
-    }
-    oauth
-}
-
 /// Whether RISER's `who` is the owner of `a`: the same address, or the name the account signs in with.
 fn same_person(a: &Account, who: &Identity) -> bool {
     let email = who.email.trim();
@@ -389,7 +376,7 @@ fn start(app: &mut MailApp, account: Id, message: Option<Id>, what: What, call: 
         },
     };
     let held = if interactive { None } else { kept.and_then(|k| k.held.clone()) };
-    let oauth = with_tenant(app, account, app.effective_oauth(oauth));
+    let oauth = app.effective_oauth(oauth);
     let Some(host) = &app.services.riser else { return };
     // Where the sign-in came from, by kind alone: never a token, an address or an id.
     let source = if from.is_empty() {

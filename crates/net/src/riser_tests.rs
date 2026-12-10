@@ -315,24 +315,35 @@ fn a_riser_that_isnt_there_is_unreachable() {
 }
 
 #[test]
-fn the_build_settings_take_an_https_address_and_one_scope() {
+fn the_build_settings_take_an_https_address_one_scope_and_one_directory() {
     let scope = "api://0f8fad5b-d9cb-469f-a165-70867728950e/access_as_user";
-    let s = Settings::from_build(Some(" https://riser.example.org/ "), Some(scope)).unwrap();
-    assert_eq!((s.base.as_str(), s.scope.as_str()), ("https://riser.example.org", scope));
+    let s = Settings::from_build(Some(" https://riser.example.org/ "), Some(scope), Some(" Example.ORG ")).unwrap();
+    assert_eq!((s.base.as_str(), s.scope.as_str(), s.tenant.as_str()), ("https://riser.example.org", scope, "example.org"));
     assert_eq!(s.record_page("opportunity", RECORD).unwrap(), format!("https://riser.example.org/e/opportunity/{RECORD}"));
     assert_eq!(s.record_page("../x", RECORD), None);
     assert_eq!(s.record_page("opportunity", "a/b"), None);
-    for (url, scope) in [
-        (None, Some(scope)),
-        (Some("https://riser.example.org"), None),
-        (Some(""), Some(scope)),
-        (Some("http://riser.example.org"), Some(scope)),
-        (Some("https://riser.example.org/?x=1"), Some(scope)),
-        (Some("https://user@riser.example.org"), Some(scope)),
-        (Some("https://riser.example.org"), Some("")),
-        (Some("https://riser.example.org"), Some("two scopes")),
+    let guid = Settings::from_build(Some("https://riser.example.org"), Some(scope), Some(USER)).unwrap();
+    assert_eq!(guid.tenant, USER);
+    let ok = (Some("https://riser.example.org"), Some(scope), Some("example.org"));
+    for (url, scope, tenant) in [
+        (None, ok.1, ok.2),
+        (ok.0, None, ok.2),
+        (ok.0, ok.1, None),
+        (Some(""), ok.1, ok.2),
+        (Some("http://riser.example.org"), ok.1, ok.2),
+        (Some("https://riser.example.org/?x=1"), ok.1, ok.2),
+        (Some("https://user@riser.example.org"), ok.1, ok.2),
+        (ok.0, Some(""), ok.2),
+        (ok.0, Some("two scopes"), ok.2),
+        (ok.0, ok.1, Some("")),
+        (ok.0, ok.1, Some("common")),
+        (ok.0, ok.1, Some("Organizations")),
+        (ok.0, ok.1, Some("consumers")),
+        (ok.0, ok.1, Some("example.org/../x")),
+        (ok.0, ok.1, Some("-example.org")),
+        (ok.0, ok.1, Some("example..org")),
     ] {
-        assert_eq!(Settings::from_build(url, scope), None, "{url:?} {scope:?}");
+        assert_eq!(Settings::from_build(url, scope, tenant), None, "{url:?} {scope:?} {tenant:?}");
     }
 }
 
@@ -408,12 +419,21 @@ fn only_microsofts_code_is_logged_of_a_refusal() {
     assert_eq!(code_of(&NetError::ConsentNeeded("AADSTS65001".into())), "AADSTS65001");
 }
 
-/// A stand-in token endpoint that, like Microsoft's for a single-tenant registration, refuses
-/// `/common` with AADSTS50194 and answers at the directory's own path: the token for RISER is
-/// had once the account's directory is named, and minting at `/common` is a refused sign-in.
+/// RISER's API is single-tenant: Microsoft refuses its tokens at `/common` (AADSTS50194). They are
+/// minted, and its sign-in page opened, at the directory the build names, whatever directory (or
+/// none) the account's own settings name; a stand-in endpoint that refuses `/common` answers there.
 #[test]
-fn a_single_tenant_registration_is_minted_at_its_directory() {
-    let tenant = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
+fn riser_tokens_are_asked_for_at_the_builds_directory() {
+    let tenant = "example.org";
+    let settings = Settings::from_build(Some("https://riser.example.org"), Some("api://riser/access_as_user"), Some(tenant)).unwrap();
+    for named in ["", "common", "other.example.org"] {
+        let account = mailcraft_model::OAuth { client_id: "client".into(), tenant: named.into(), ..Default::default() };
+        let at = settings.at_riser(&account);
+        assert_eq!(at.tenant, tenant);
+        let token = Endpoints::for_resource(&at, Resource::Graph).token;
+        assert_eq!(token, format!("https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token"));
+        assert!(Endpoints::for_resource(&at, Resource::Graph).authorize.contains(&format!("/{tenant}/oauth2/v2.0/authorize")));
+    }
     let fake = FakeHttp::start(move |_, request| {
         if request.starts_with(&format!("POST /{tenant}/oauth2/v2.0/token ")) {
             json_answer("200 OK", r#"{"token_type":"Bearer","access_token":"riser-access","refresh_token":"rotated","expires_in":3600}"#)
@@ -424,18 +444,15 @@ fn a_single_tenant_registration_is_minted_at_its_directory() {
             )
         }
     });
-    let oauth = |tenant: &str| mailcraft_model::OAuth { client_id: "client".into(), tenant: tenant.into(), ..Default::default() };
     let at = |oauth: &mailcraft_model::OAuth| Endpoints {
         token: fake.url(&format!("/{}/oauth2/v2.0/token", oauth.tenant)),
         ..Endpoints::for_resource(oauth, Resource::Graph)
     };
-    let common = oauth("common");
-    let refused = mint_at(&at(&common), "api://riser/access_as_user", &common, "refresh").unwrap_err();
+    let common = mailcraft_model::OAuth { client_id: "client".into(), tenant: "common".into(), ..Default::default() };
+    let refused = mint_at(&at(&common), &settings.scope, &common, "refresh").unwrap_err();
     assert_eq!((code_of(&refused), token_failure(&refused)), ("AADSTS50194".to_string(), Failure::SignInOver));
-    let own = oauth(tenant);
-    let tokens = mint_at(&at(&own), "api://riser/access_as_user", &own, "refresh").unwrap();
+    let own = settings.at_riser(&common);
+    let tokens = mint_at(&at(&own), &settings.scope, &own, "refresh").unwrap();
     assert_eq!((tokens.access.as_str(), tokens.refresh.as_str()), ("riser-access", "rotated"));
     assert!(fake.request(1).contains("scope=api%3A%2F%2Friser%2Faccess_as_user%20offline_access"), "{}", fake.request(1));
-    // The token endpoint asked for an account whose directory is named is that directory's.
-    assert!(Endpoints::for_resource(&own, Resource::Graph).token.ends_with(&format!("/{tenant}/oauth2/v2.0/token")));
 }
