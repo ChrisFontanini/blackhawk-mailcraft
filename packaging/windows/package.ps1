@@ -28,10 +28,20 @@ param(
   [switch] $SkipBuild,
   [switch] $BuildOnly,
   # Don't run the built CLI at the end (the job that signs never runs what was built).
-  [switch] $NoRun
+  [switch] $NoRun,
+  # Another edition's installer names and codes, from packaging/windows/<Edition>.wxi (BLACKHAWK.md).
+  [ValidatePattern('^[a-z]+$')] [string] $Edition,
+  # Cargo features the two programs are built with (the Blackhawk build: mailcraft/riser).
+  [string] $Features
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$EditionArgs = @()
+if ($Edition) {
+  if (-not (Test-Path (Join-Path $PSScriptRoot "$Edition.wxi"))) { throw "no packaging/windows/$Edition.wxi for -Edition $Edition" }
+  $EditionArgs = @('-d', "Edition=$Edition")
+}
+$FeatureArgs = if ($Features) { @('--features', $Features) } else { @() }
 
 function Invoke-Native([string] $What, [scriptblock] $Block) {
   Write-Output "==> $What"
@@ -69,7 +79,7 @@ if (-not $SkipBuild) {
   [Environment]::SetEnvironmentVariable($flagVar, '-C target-feature=+crt-static')
   # Fail the build (rather than warn) if the icon/VERSIONINFO can't be embedded.
   $env:MAILCRAFT_REQUIRE_WINRES = '1'
-  Invoke-Native "cargo build ($Target)" { cargo build --release --locked -p mailcraft -p mailcraft-cli --target $Target }
+  Invoke-Native "cargo build ($Target)" { cargo build --release --locked -p mailcraft -p mailcraft-cli --target $Target @FeatureArgs }
 }
 
 $Bin = Join-Path $TargetDir "$Target\release"
@@ -140,7 +150,7 @@ Invoke-Native 'wix build' {
   wix build (Join-Path $PSScriptRoot 'mailcraft.wxs') -arch $Arch `
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
     -d "Version=$MsiVersion" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\mailcraft.ico')" `
-    -d "LicenseRtf=$LicenseRtf" `
+    -d "LicenseRtf=$LicenseRtf" @EditionArgs `
     -o $Msi
 }
 # wix writes its debug symbols (.wixpdb) next to the MSI; keep them out of the release assets.
