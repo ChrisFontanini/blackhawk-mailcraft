@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The names and codes of the Blackhawk build's MSI (BLACKHAWK.md), read by mailcraft.wxs when
+  package.ps1 runs with -Edition blackhawk. Every one differs from MailCraft's, so that the two
+  install side by side as two products and neither's installer or uninstaller touches the other.
+  The program reads three of them too, under its `riser` feature: the App Paths entry
+  (apps/mailcraft/src/install.rs), the AppUserModelID (apps/mailcraft/src/alerts.rs) and the
+  update policy key (apps/mailcraft/src/updater.rs). Change them together.
+-->
+<Include>
+  <?define ProductName = "MailCraft for Blackhawk" ?>
+  <?define UpgradeCode = "80F32688-0245-4B6B-9621-5D70074FB565" ?>
+  <?define AppComponentGuid = "4F2A9AF2-76FF-41C7-81F6-0ED7C6F8B140" ?>
+  <?define FileTypesComponentGuid = "B990C8D6-937E-46AC-89BD-850248205C41" ?>
+  <?define UpdatePolicyComponentGuid = "339DDD81-D206-4541-B7FB-0F0ADA7EED0C" ?>
+  <?define ExeName = "mailcraft-blackhawk.exe" ?>
+  <?define AppUserModelId = "Blackhawk.MailCraft" ?>
+  <?define ProgIdPrefix = "MailCraftBlackhawk" ?>
+  <?define ProjectUrl = "https://github.com/ChrisFontanini/blackhawk-mailcraft" ?>
+</Include>
