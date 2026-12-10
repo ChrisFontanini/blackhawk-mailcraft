@@ -3840,6 +3840,12 @@ msgid "Checked with its certification authority"
 msgstr "შემოწმდა მისი სასერტიფიკაციო ცენტრით"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Checking RISER…"
+msgstr "RISER-ის შემოწმება…"
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
 msgid "Checking for a new version…"
@@ -4110,6 +4116,12 @@ msgid "Clear the flag"
 msgstr "დროშის მოხსნა"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Click again to confirm"
+msgstr "დასადასტურებლად კვლავ დააწკაპუნეთ"
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 #, fuzzy
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
@@ -4342,6 +4354,12 @@ msgstr "სერვერების დადასტურება"
 #, fuzzy
 msgid "Confirm servers"
 msgstr "სერვერების დადასტურება"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Confirm this mailbox's servers first."
+msgstr "ჯერ დაადასტურეთ ამ საფოსტო ყუთის სერვერები."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/exchange.rs crates/ui-egui/src/calendar_view.rs
@@ -5966,6 +5984,12 @@ msgid "Drafts"
 msgstr "მონახაზები"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Drafts can't be tracked. Send the email first."
+msgstr "მონახაზებს თვალს ვერ ადევნებთ. ჯერ გაგზავნეთ წერილი."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -6234,6 +6258,12 @@ msgstr "ელფოსტის მისამართი (არასავ
 #, fuzzy
 msgid "Email addresses, one per line"
 msgstr "ელფოსტის მისამართები, თითო სტრიქონზე"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
+msgstr "გაზიარებულ საფოსტო ყუთში არსებულ წერილს აქედან თვალს ვერ ადევნებთ. გააკეთეთ ეს თქვენი საფოსტო ყუთიდან."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -8178,7 +8208,7 @@ msgid "Hold Unsent Mail"
 msgstr "გაუგზავნელი ფოსტის შეჩერება"
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Home"
 msgstr "მთავარი"
@@ -11954,7 +11984,7 @@ msgid "Newest on top"
 msgstr "ჯერ უახლესი"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Next"
 msgstr "შემდეგი"
@@ -12340,6 +12370,12 @@ msgstr "საფოსტო ყუთი არ იხსნება"
 #, fuzzy
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
 msgstr "საფოსტო ყუთი და არსებული ავტორიზაციის მონაცემები არ შეცვლილა. კიდევ სცადეთ ან დაბრუნდით ანგარიშის პარამეტრებში და შესვლის სხვა ხერხი აირჩიეთ."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "No matches"
+msgstr "დამთხვევა ვერ მოიძებნა"
 
 #. interface
 #: crates/ui-egui/src/reading/select.rs
@@ -13403,6 +13439,12 @@ msgstr "აქედან მხოლოდ ფოსტით გამოწ
 msgid "Only confirm if you know these servers."
 msgstr "დაადასტურეთ მხოლოდ მაშინ, თუ ამ სერვერებს იცნობთ."
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr "RISER-ში თვალის დევნება მხოლოდ თქვენი Microsoft 365-ის სამსახურებრივი საფოსტო ყუთის წერილებისთვისაა შესაძლებელი."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
@@ -14364,6 +14406,12 @@ msgid "Pick a date"
 msgstr "აირჩიეთ თარიღი"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Pick a table first"
+msgstr "ჯერ აირჩიეთ ცხრილი"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Pick a time"
@@ -14660,7 +14708,7 @@ msgid "Preview lines in the message list"
 msgstr "წინასწარი ხედის სტრიქონები წერილების სიაში"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Previous"
 msgstr "წინა"
@@ -14931,6 +14979,60 @@ msgstr "სწრაფი წვდომა"
 msgid "Quit MailCraft"
 msgstr "MailCraft-იდან გასვლა"
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "RISER"
+msgstr "RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER couldn't be reached."
+msgstr "RISER-თან დაკავშირება ვერ მოხერხდა."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER didn't accept your sign-in."
+msgstr "RISER-მა თქვენი შესვლა არ მიიღო."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER isn't available right now. Try again later."
+msgstr "RISER ახლა მიუწვდომელია. სცადეთ მოგვიანებით."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER needs your permission first."
+msgstr "RISER-ს ჯერ თქვენი ნებართვა სჭირდება."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER refused the request."
+msgstr "RISER-მა მოთხოვნა უარყო."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr "RISER-ში შესული ხართ როგორც {riser}, მაგრამ ეს საფოსტო ყუთი არის {mailbox}."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER took too long to answer."
+msgstr "RISER-მა პასუხს ზედმეტად დიდხანს მოანდომა."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr "MailCraft-მა RISER-ის პასუხი ვერ გაიგო."
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 #, fuzzy
@@ -15172,6 +15274,12 @@ msgstr "Google-თან ხელახლა დაკავშირება
 #, fuzzy
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
 msgstr "Google-თან ხელახლა დაკავშირება, თუ თქვენი შესვლის ვადა ამოიწურა ან გაუქმდა. ჩამოტვირთული ფოსტა და ანგარიშის პარამეტრები ადგილზე რჩება."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Record"
+msgstr "ჩანაწერი"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16609,7 +16717,7 @@ msgid "Scripts and agents"
 msgstr "სკრიპტები და აგენტები"
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Search"
 msgstr "ძიება"
@@ -16737,7 +16845,7 @@ msgid "Searching the server…"
 msgstr "სერვერზე ძიება…"
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Searching…"
 msgstr "ძიება…"
@@ -16837,6 +16945,12 @@ msgstr "მონიშნეთ ადამიანი"
 #, fuzzy
 msgid "Select a task"
 msgstr "მონიშნეთ დავალება"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Select an email to track it."
+msgstr "აირჩიეთ წერილი, რომ თვალი ადევნოთ."
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -18201,6 +18315,18 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr "ანგარიშის {account} ფოსტის მისაღებად ხელახლა შედით Microsoft-ში: დააჭირეთ „გაგზავნა/მიღებას“"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to RISER"
+msgstr "RISER-ში შესვლა"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to this account first (Send/Receive)."
+msgstr "ჯერ შედით ამ ანგარიშში (გაგზავნა/მიღება)."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Sign in to your account"
@@ -18313,6 +18439,12 @@ msgstr "ხელმომწერი:"
 #, fuzzy
 msgid "Signed in as"
 msgstr "შესულია როგორც"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Signed in to RISER as {name}"
+msgstr "RISER-ში შესული ხართ როგორც {name}"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19101,7 +19233,7 @@ msgid "System default"
 msgstr "სისტემის ნაგულისხმევი"
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Table"
 msgstr "ცხრილი"
@@ -19405,6 +19537,12 @@ msgstr "მისი გადატანა ვერ მოხერხდა
 #, fuzzy
 msgid "That could not be saved."
 msgstr "ეს ვერ შეინახა."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "That couldn't be sent to RISER."
+msgstr "ამის RISER-ში გაგზავნა ვერ მოხერხდა."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -20913,6 +21051,12 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr "მიმღებები შეიცვალა, სანამ გეკითხებოდით: შეტყობინება არ გაიგზავნა. კვლავ დააჭირეთ გაგზავნას."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "The record search failed. Type to try again."
+msgstr "ჩანაწერების ძიება ვერ მოხერხდა. ხელახლა საცდელად აკრიფეთ."
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 #, fuzzy
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
@@ -22260,6 +22404,12 @@ msgid "This build doesn't check for new versions."
 msgstr "ეს ანაწყობი ახალ ვერსიებს არ ამოწმებს."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This build has no RISER address"
+msgstr "ამ ვერსიას RISER-ის მისამართი არ აქვს"
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This calendar can only be read: new items can't go to it"
@@ -22416,6 +22566,42 @@ msgstr "ამ დომენის სერვერებს ავტომ
 #, fuzzy
 msgid "This draft is kept Encrypted."
 msgstr "ეს მონახაზი დაშიფრული სახით ინახება."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr "ამ წერილს Message-ID არ აქვს, ამიტომ RISER ვერ იპოვის მას."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr "ამ წერილს უკვე ედევნება თვალი {table}-ის ჩანაწერზე, რომელზეც წვდომა არ გაქვთ."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked:"
+msgstr "ამ წერილს უკვე ედევნება თვალი:"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr "ამ წერილს თვალი ედევნება {table}-ის ჩანაწერზე, რომელზეც წვდომა არ გაქვთ."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked."
+msgstr "ამ წერილს თვალი ედევნება."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked. It lives on the record timeline:"
+msgstr "ამ წერილს თვალი ედევნება. ის ჩანაწერის ქრონოლოგიაშია:"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -23385,11 +23571,45 @@ msgstr "სულ წერილები"
 msgid "Total size"
 msgstr "სულ ზომა"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track"
+msgstr "თვალის დევნება"
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+"RISER-ში\n"
+"თვალის დევნება"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track in RISER"
+msgstr "RISER-ში თვალის დევნება"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracked. The email is now on the record timeline:"
+msgstr "მზადაა. წერილი ახლა ჩანაწერის ქრონოლოგიაშია:"
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Tracking"
 msgstr "თვალის დევნება"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracking…"
+msgstr "მიმდინარეობს…"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -23440,7 +23660,7 @@ msgid "Try Signing In Again"
 msgstr "შესვლის ხელახლა ცდა"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Try again"
 msgstr "ხელახლა ცდა"
@@ -23726,6 +23946,18 @@ msgstr "გამოწერის გაუქმება…"
 #, fuzzy
 msgid "Untitled"
 msgstr "უსათაურო"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untrack"
+msgstr "თვალის დევნების გაუქმება"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untracking…"
+msgstr "უქმდება…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24176,6 +24408,12 @@ msgstr "სისტემის გაცვლის ბუფერში ე
 #, fuzzy
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
 msgstr "ის, რაც ახლა ამ ბრაუზერშია შენახული და ამ ფანჯრის საფოსტო ყუთი არ არის, დაიკარგება."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "What is this email about?"
+msgstr "რას ეხება ეს წერილი?"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24722,6 +24960,12 @@ msgid "You forwarded this message."
 msgstr "თქვენ ეს წერილი გადააგზავნეთ."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "You have no tables to file email on in RISER."
+msgstr "RISER-ში არ გაქვთ ცხრილები, სადაც წერილების შენახვა შეიძლება."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "You haven't answered this invitation yet."
@@ -24788,10 +25032,16 @@ msgid "You tentatively accepted this meeting."
 msgstr "თქვენ ეს შეხვედრა პირობითად მიიღეთ."
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 #, fuzzy
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
 msgstr "ოფლაინ მუშაობთ. დასაკავშირებლად გამორთეთ „ოფლაინ მუშაობა“ (გაგზავნა / მიღება)."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
+msgstr "თქვენი Microsoft-ის სესია დასრულდა. ხელახლა შედით ამ ანგარიშში (გაგზავნა/მიღება)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -30869,7 +31119,7 @@ msgstr[0] "მათგან {n} შეხვედრაა მოწვეუ
 msgstr[1] "მათგან {n} შეხვედრაა მოწვეულებით: მათი გადატანისას ანგარიშის სერვერი მოწვეულებს მოწვევას ფოსტით გაუგზავნის."
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "{n} of {total}"
 msgstr "{n} / {total}"

@@ -286,6 +286,8 @@ pub mod ribbon;
 mod ribbon_field_tests;
 #[cfg(test)]
 mod ribbon_font_tests;
+#[cfg(feature = "riser")]
+pub mod riser;
 pub mod rtl;
 pub mod rule_sync;
 #[cfg(test)]
@@ -783,6 +785,9 @@ pub struct Services {
     /// and the host wakes the UI. Absent in the browser, the tests and a fork's build: the window
     /// then offers Open on GitHub alone.
     pub report_send: Option<Box<dyn Fn(mailcraft_model::report::ProblemReport) -> Receiver<Result<u64, mailcraft_model::report::NotSent>>>>,
+    /// Desktop, the Blackhawk build that names a RISER: Track in RISER's calls ([`riser`]).
+    #[cfg(feature = "riser")]
+    pub riser: Option<riser::Host>,
     /// Desktop: ask, on a background thread, which is the newest release of MailCraft
     /// ([`updates`]): GitHub alone is asked, about this build's repository, and is told nothing of
     /// the owner (`mailcraft_net::update::latest`). The argument says whether a pre-release will
@@ -1947,6 +1952,8 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "Meeting › Respond",
         r#"{"message"?: number (default: the selected message)} — asks the account's server for the days round the meeting a message invites to, when the calendar here doesn't have it yet"#,
     ),
+    #[cfg(feature = "riser")]
+    ("ui.riserTrack", "Track in RISER", "Home", r#"{} — the Track in RISER window (Blackhawk build), for the email being read. The owner's alone"#),
 ];
 
 /// The application.
@@ -2107,6 +2114,8 @@ pub struct MailApp {
     pub(crate) fetching: graph_fetch::Fetching,
     /// Pages of a search on the server being asked for ([`server_search`]).
     pub(crate) server_searching: server_search::ServerSearching,
+    #[cfg(feature = "riser")]
+    pub(crate) riser: riser::Riser,
     /// Keeping the calendar current between Send/Receive runs ([`calendar_sync`]).
     calendar: calendar_sync::CalendarSync,
     /// Reading an Exchange server account's calendar for the days on screen ([`ews_calendar`]).
@@ -2520,6 +2529,8 @@ impl MailApp {
             graph_after_sign_in: None,
             fetching: Default::default(),
             server_searching: Default::default(),
+            #[cfg(feature = "riser")]
+            riser: Default::default(),
             calendar: Default::default(),
             ews_calendar: Default::default(),
             favorites_next: false,
@@ -3904,6 +3915,10 @@ impl MailApp {
                 Ok(json!({"collapsed": self.ui.collapsed_folders.contains(&id)}))
             }
             _ => {
+                #[cfg(feature = "riser")]
+                if let Some(done) = riser::ui_command(self, id, p) {
+                    return Some(done);
+                }
                 return windows::ui_command(self, id, p)
                     .or_else(|| reading::remote::ui_command(self, id, p))
                     .or_else(|| calendar_view::ui_command(self, id, p))
@@ -6842,6 +6857,8 @@ impl MailApp {
         }
         windows::compose_window::back(self, fronted);
         sync_panel::show(self, &ctx);
+        #[cfg(feature = "riser")]
+        riser::show(self, &ctx);
         // (Unless a window of the system has drawn it over itself.)
         if !std::mem::take(&mut self.windows.dialog_shown) {
             dialogs::show(self, &ctx);

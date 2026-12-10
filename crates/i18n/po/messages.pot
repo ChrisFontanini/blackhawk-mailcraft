@@ -3189,6 +3189,11 @@ msgid "Checked with its certification authority"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Checking RISER…"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 msgid "Checking for a new version…"
 msgstr ""
@@ -3414,6 +3419,11 @@ msgid "Clear the flag"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Click again to confirm"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
 msgstr ""
@@ -3606,6 +3616,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/unconfirmed.rs
 msgid "Confirm servers"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Confirm this mailbox's servers first."
 msgstr ""
 
 #. interface
@@ -4956,6 +4971,11 @@ msgid "Drafts"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Drafts can't be tracked. Send the email first."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr ""
@@ -5174,6 +5194,11 @@ msgstr ""
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt
 msgid "Email addresses, one per line"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
 msgstr ""
 
 #. ribbon
@@ -6774,7 +6799,7 @@ msgid "Hold Unsent Mail"
 msgstr ""
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 msgid "Home"
 msgstr ""
 
@@ -9905,7 +9930,7 @@ msgid "Newest on top"
 msgstr ""
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 msgid "Next"
 msgstr ""
 
@@ -10224,6 +10249,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "No matches"
 msgstr ""
 
 #. interface
@@ -11111,6 +11141,11 @@ msgstr ""
 msgid "Only confirm if you know these servers."
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 msgid "Only for the rows on screen. With Data Saver on, only pictures already kept on this phone are shown."
@@ -11911,6 +11946,11 @@ msgid "Pick a date"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Pick a table first"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 msgid "Pick a time"
 msgstr ""
@@ -12155,7 +12195,7 @@ msgid "Preview lines in the message list"
 msgstr ""
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 msgid "Previous"
 msgstr ""
 
@@ -12381,6 +12421,51 @@ msgstr ""
 msgid "Quit MailCraft"
 msgstr ""
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+msgid "RISER"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER couldn't be reached."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER didn't accept your sign-in."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER isn't available right now. Try again later."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER needs your permission first."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER refused the request."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER took too long to answer."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr ""
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 msgid "Raise Due Reminders"
@@ -12578,6 +12663,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Record"
 msgstr ""
 
 #. interface
@@ -13760,7 +13850,7 @@ msgid "Scripts and agents"
 msgstr ""
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 msgid "Search"
 msgstr ""
 
@@ -13864,7 +13954,7 @@ msgid "Searching the server…"
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 msgid "Searching…"
 msgstr ""
 
@@ -13946,6 +14036,11 @@ msgstr ""
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt
 msgid "Select a task"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Select an email to track it."
 msgstr ""
 
 #. interface
@@ -15074,6 +15169,16 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Sign in to RISER"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Sign in to this account first (Send/Receive)."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Sign in to your account"
 msgstr ""
@@ -15166,6 +15271,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/view_source.rs
 msgid "Signed in as"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Signed in to RISER as {name}"
 msgstr ""
 
 #. interface
@@ -15824,7 +15934,7 @@ msgid "System default"
 msgstr ""
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 msgid "Table"
 msgstr ""
 
@@ -16076,6 +16186,11 @@ msgstr ""
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Hosted.kt
 msgid "That could not be saved."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "That couldn't be sent to RISER."
 msgstr ""
 
 #. what a command says
@@ -17331,6 +17446,11 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "The record search failed. Type to try again."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
 msgstr ""
@@ -18457,6 +18577,11 @@ msgid "This build doesn't check for new versions."
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This build has no RISER address"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 msgid "This calendar can only be read: new items can't go to it"
 msgstr ""
@@ -18588,6 +18713,36 @@ msgstr ""
 #. what a command says
 #: crates/engine/src/cmd/encrypting.rs
 msgid "This draft is kept Encrypted."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This email is already tracked:"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This email is tracked."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "This email is tracked. It lives on the record timeline:"
 msgstr ""
 
 #. what a command says
@@ -19383,9 +19538,36 @@ msgstr ""
 msgid "Total size"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Track"
+msgstr ""
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+msgid "Track in RISER"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Tracked. The email is now on the record timeline:"
+msgstr ""
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 msgid "Tracking"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Tracking…"
 msgstr ""
 
 #. ribbon
@@ -19429,7 +19611,7 @@ msgid "Try Signing In Again"
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 msgid "Try again"
 msgstr ""
 
@@ -19665,6 +19847,16 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/windows.rs
 msgid "Untitled"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Untrack"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Untracking…"
 msgstr ""
 
 #. interface
@@ -20041,6 +20233,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/opening.rs
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "What is this email about?"
 msgstr ""
 
 #. interface
@@ -20492,6 +20689,11 @@ msgid "You forwarded this message."
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+msgid "You have no tables to file email on in RISER."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 msgid "You haven't answered this invitation yet."
 msgstr ""
@@ -20547,8 +20749,13 @@ msgid "You tentatively accepted this meeting."
 msgstr ""
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
 msgstr ""
 
 #. interface
@@ -25654,7 +25861,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 msgid "{n} of {total}"
 msgstr ""
 

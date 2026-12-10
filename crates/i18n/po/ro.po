@@ -3843,6 +3843,12 @@ msgid "Checked with its certification authority"
 msgstr "Verificat cu autoritatea sa de certificare"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Checking RISER…"
+msgstr "Se verifică în RISER…"
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
 msgid "Checking for a new version…"
@@ -4113,6 +4119,12 @@ msgid "Clear the flag"
 msgstr "Ștergere marcaj"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Click again to confirm"
+msgstr "Faceți clic din nou pentru a confirma"
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 #, fuzzy
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
@@ -4345,6 +4357,12 @@ msgstr "Confirmare servere"
 #, fuzzy
 msgid "Confirm servers"
 msgstr "Confirmați serverele"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Confirm this mailbox's servers first."
+msgstr "Confirmați mai întâi serverele acestei căsuțe poștale."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/exchange.rs crates/ui-egui/src/calendar_view.rs
@@ -5971,6 +5989,12 @@ msgid "Drafts"
 msgstr "Ciorne"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Drafts can't be tracked. Send the email first."
+msgstr "Ciornele nu pot fi urmărite. Trimiteți mai întâi e-mailul."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -6239,6 +6263,12 @@ msgstr "Adresă de e-mail (opțional)"
 #, fuzzy
 msgid "Email addresses, one per line"
 msgstr "Adrese de e-mail, câte una pe rând"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
+msgstr "E-mailurile dintr-o căsuță poștală partajată nu pot fi urmărite de aici. Urmăriți-le din propria căsuță poștală."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -8193,7 +8223,7 @@ msgid "Hold Unsent Mail"
 msgstr "Reținere e-mail netrimis"
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Home"
 msgstr "Pornire"
@@ -11974,7 +12004,7 @@ msgid "Newest on top"
 msgstr "Cele mai noi deasupra"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Next"
 msgstr "Următorul"
@@ -12360,6 +12390,12 @@ msgstr "Nu se deschide nicio cutie poștală"
 #, fuzzy
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
 msgstr "Nu s-a modificat nicio cutie poștală și nicio acreditare existentă. Încercați din nou sau reveniți la setările contului și alegeți altă metodă de conectare."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "No matches"
+msgstr "Nicio potrivire"
 
 #. interface
 #: crates/ui-egui/src/reading/select.rs
@@ -13423,6 +13459,12 @@ msgstr "De aici se trimite doar o dezabonare prin e-mail: un clic și o pagină 
 msgid "Only confirm if you know these servers."
 msgstr "Confirmați doar dacă cunoașteți aceste servere."
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr "Doar e-mailurile din propria căsuță poștală de serviciu Microsoft 365 pot fi urmărite în RISER."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
@@ -14385,6 +14427,12 @@ msgid "Pick a date"
 msgstr "Alegeți o dată"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Pick a table first"
+msgstr "Alegeți mai întâi un tabel"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Pick a time"
@@ -14681,7 +14729,7 @@ msgid "Preview lines in the message list"
 msgstr "Rânduri de previzualizare în lista de mesaje"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Previous"
 msgstr "Anterior"
@@ -14953,6 +15001,60 @@ msgstr "Acces rapid"
 msgid "Quit MailCraft"
 msgstr "Ieșire din MailCraft"
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "RISER"
+msgstr "RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER couldn't be reached."
+msgstr "RISER nu a putut fi contactat."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER didn't accept your sign-in."
+msgstr "RISER nu a acceptat conectarea dvs."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER isn't available right now. Try again later."
+msgstr "RISER nu este disponibil acum. Încercați din nou mai târziu."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER needs your permission first."
+msgstr "RISER are nevoie mai întâi de permisiunea dvs."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER refused the request."
+msgstr "RISER a refuzat solicitarea."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr "RISER vă conectează ca {riser}, dar această căsuță poștală este {mailbox}."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER took too long to answer."
+msgstr "RISER a răspuns prea greu."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr "MailCraft nu înțelege răspunsul RISER."
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 #, fuzzy
@@ -15194,6 +15296,12 @@ msgstr "Reconectare cu Google"
 #, fuzzy
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
 msgstr "Reconectați-vă cu Google dacă conectarea a expirat sau a fost revocată. E-mailurile descărcate și setările contului rămân pe loc."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Record"
+msgstr "Înregistrare"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16634,7 +16742,7 @@ msgid "Scripts and agents"
 msgstr "Scripturi și agenți"
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Search"
 msgstr "Căutare"
@@ -16762,7 +16870,7 @@ msgid "Searching the server…"
 msgstr "Se caută pe server…"
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Searching…"
 msgstr "Se caută…"
@@ -16862,6 +16970,12 @@ msgstr "Selectați o persoană"
 #, fuzzy
 msgid "Select a task"
 msgstr "Selectați o sarcină"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Select an email to track it."
+msgstr "Selectați un e-mail pentru a-l urmări."
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -18228,6 +18342,18 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr "Conectați-vă din nou la Microsoft ca să primiți e-mailurile lui {account}: apăsați Trimitere/primire"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to RISER"
+msgstr "Conectare la RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to this account first (Send/Receive)."
+msgstr "Conectați-vă mai întâi la acest cont (Trimitere/primire)."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Sign in to your account"
@@ -18340,6 +18466,12 @@ msgstr "Semnat de:"
 #, fuzzy
 msgid "Signed in as"
 msgstr "Autentificat ca"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Signed in to RISER as {name}"
+msgstr "Conectat la RISER ca {name}"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19128,7 +19260,7 @@ msgid "System default"
 msgstr "Implicit sistem"
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Table"
 msgstr "Tabel"
@@ -19432,6 +19564,12 @@ msgstr "Nu s-a putut muta."
 #, fuzzy
 msgid "That could not be saved."
 msgstr "Nu s-a putut salva."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "That couldn't be sent to RISER."
+msgstr "Acest lucru nu a putut fi trimis la RISER."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -20943,6 +21081,12 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr "Destinatarii s-au schimbat în timp ce erați întrebat: mesajul nu a fost trimis. Apăsați din nou Trimitere."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "The record search failed. Type to try again."
+msgstr "Căutarea înregistrărilor a eșuat. Tastați pentru a încerca din nou."
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 #, fuzzy
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
@@ -22299,6 +22443,12 @@ msgid "This build doesn't check for new versions."
 msgstr "Această versiune nu verifică dacă există versiuni noi."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This build has no RISER address"
+msgstr "Această versiune nu are o adresă RISER"
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This calendar can only be read: new items can't go to it"
@@ -22462,6 +22612,42 @@ msgstr "Serverele acestui domeniu nu au configurare automată. Scrieți adresa s
 #, fuzzy
 msgid "This draft is kept Encrypted."
 msgstr "Această ciornă este păstrată criptată."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr "Acest e-mail nu are Message-ID, deci RISER nu îl poate găsi."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr "Acest e-mail este deja urmărit pe o înregistrare {table} la care nu aveți acces."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked:"
+msgstr "Acest e-mail este deja urmărit:"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr "Acest e-mail este urmărit pe o înregistrare {table} la care nu aveți acces."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked."
+msgstr "Acest e-mail este urmărit."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked. It lives on the record timeline:"
+msgstr "Acest e-mail este urmărit. Se află în cronologia înregistrării:"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -23434,11 +23620,45 @@ msgstr "Total mesaje"
 msgid "Total size"
 msgstr "Dimensiune totală"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track"
+msgstr "Urmărește"
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+"Urmărește\n"
+"în RISER"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track in RISER"
+msgstr "Urmărește în RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracked. The email is now on the record timeline:"
+msgstr "Urmărit. E-mailul este acum în cronologia înregistrării:"
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Tracking"
 msgstr "Urmărire"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracking…"
+msgstr "Se urmărește…"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -23489,7 +23709,7 @@ msgid "Try Signing In Again"
 msgstr "Încercați din nou conectarea"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Try again"
 msgstr "Încercați din nou"
@@ -23776,6 +23996,18 @@ msgstr "Dezabonare în curs…"
 #, fuzzy
 msgid "Untitled"
 msgstr "Fără titlu"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untrack"
+msgstr "Nu mai urmări"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untracking…"
+msgstr "Se oprește urmărirea…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24229,6 +24461,12 @@ msgstr "Ce este în clipboardul sistemului nu este această programare"
 #, fuzzy
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
 msgstr "Ce este păstrat acum în acest browser, care nu este cutia poștală din această fereastră, se pierde."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "What is this email about?"
+msgstr "Despre ce este acest e-mail?"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24773,6 +25011,12 @@ msgid "You forwarded this message."
 msgstr "Ați redirecționat acest mesaj."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "You have no tables to file email on in RISER."
+msgstr "Nu aveți tabele în RISER în care să arhivați e-mailuri."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "You haven't answered this invitation yet."
@@ -24839,10 +25083,16 @@ msgid "You tentatively accepted this meeting."
 msgstr "Ați acceptat provizoriu această întâlnire."
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 #, fuzzy
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
 msgstr "Lucrați offline. Dezactivați Lucru offline (Trimitere / primire) ca să vă conectați."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
+msgstr "Conectarea dvs. Microsoft a expirat. Conectați-vă din nou la acest cont (Trimitere/primire)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -31025,7 +31275,7 @@ msgstr[1] "{n} dintre ele sunt întâlniri cu invitați: mutarea lor face ca ser
 msgstr[2] "{n} dintre ele sunt întâlniri cu invitați: mutarea lor face ca serverul contului să le trimită invitațiile prin e-mail."
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "{n} of {total}"
 msgstr "{n} din {total}"

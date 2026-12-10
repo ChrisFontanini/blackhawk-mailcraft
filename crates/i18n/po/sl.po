@@ -3850,6 +3850,12 @@ msgid "Checked with its certification authority"
 msgstr "Preverjeno pri overitelju potrdil"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Checking RISER…"
+msgstr "Preverjanje v RISER…"
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
 msgid "Checking for a new version…"
@@ -4120,6 +4126,12 @@ msgid "Clear the flag"
 msgstr "Počisti zastavico"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Click again to confirm"
+msgstr "Kliknite znova za potrditev"
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 #, fuzzy
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
@@ -4352,6 +4364,12 @@ msgstr "Potrdi strežnike"
 #, fuzzy
 msgid "Confirm servers"
 msgstr "Potrdi strežnike"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Confirm this mailbox's servers first."
+msgstr "Najprej potrdite strežnike tega poštnega predala."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/exchange.rs crates/ui-egui/src/calendar_view.rs
@@ -5980,6 +5998,12 @@ msgid "Drafts"
 msgstr "Osnutki"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Drafts can't be tracked. Send the email first."
+msgstr "Osnutkom ni mogoče slediti. Najprej pošljite e-poštno sporočilo."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -6248,6 +6272,12 @@ msgstr "E-poštni naslov (neobvezno)"
 #, fuzzy
 msgid "Email addresses, one per line"
 msgstr "E-poštni naslovi, po eden v vrstici"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
+msgstr "E-pošti v skupnem poštnem predalu ni mogoče slediti od tukaj. Sledite ji iz svojega poštnega predala."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -8216,7 +8246,7 @@ msgid "Hold Unsent Mail"
 msgstr "Zadrži neposlano pošto"
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Home"
 msgstr "Osnovno"
@@ -12002,7 +12032,7 @@ msgid "Newest on top"
 msgstr "Najnovejše na vrhu"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Next"
 msgstr "Naprej"
@@ -12388,6 +12418,12 @@ msgstr "Noben nabiralnik se ne odpira"
 #, fuzzy
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
 msgstr "Ni bilo spremenjenega nobenega nabiralnika niti obstoječih poverilnic. Poskusite znova ali se vrnite v nastavitve računa in izberite drug način prijave."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "No matches"
+msgstr "Ni zadetkov"
 
 #. interface
 #: crates/ui-egui/src/reading/select.rs
@@ -13451,6 +13487,12 @@ msgstr "Od tu se pošlje samo odjava po pošti: en klik in spletna stran sta stv
 msgid "Only confirm if you know these servers."
 msgstr "Potrdite samo, če poznate te strežnike."
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr "V RISER je mogoče slediti le e-pošti iz lastnega službenega poštnega predala Microsoft 365."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
@@ -14414,6 +14456,12 @@ msgid "Pick a date"
 msgstr "Izberi datum"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Pick a table first"
+msgstr "Najprej izberite tabelo"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Pick a time"
@@ -14710,7 +14758,7 @@ msgid "Preview lines in the message list"
 msgstr "Vrstice predogleda na seznamu sporočil"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Previous"
 msgstr "Prejšnje"
@@ -14983,6 +15031,60 @@ msgstr "Hitri dostop"
 msgid "Quit MailCraft"
 msgstr "Končaj MailCraft"
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "RISER"
+msgstr "RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER couldn't be reached."
+msgstr "RISER ni dosegljiv."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER didn't accept your sign-in."
+msgstr "RISER ni sprejel vaše prijave."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER isn't available right now. Try again later."
+msgstr "RISER trenutno ni na voljo. Poskusite znova pozneje."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER needs your permission first."
+msgstr "RISER najprej potrebuje vaše dovoljenje."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER refused the request."
+msgstr "RISER je zavrnil zahtevo."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr "RISER vas prijavi kot {riser}, ta poštni predal pa je {mailbox}."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER took too long to answer."
+msgstr "RISER je predolgo odgovarjal."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr "MailCraft ne razume odgovora RISER."
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 #, fuzzy
@@ -15224,6 +15326,12 @@ msgstr "Znova poveži z Googlom"
 #, fuzzy
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
 msgstr "Znova se povežite z Googlom, če je prijava potekla ali je bila preklicana. Prenesena pošta in nastavitve računa ostanejo."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Record"
+msgstr "Zapis"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16667,7 +16775,7 @@ msgid "Scripts and agents"
 msgstr "Skripti in agenti"
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Search"
 msgstr "Išči"
@@ -16795,7 +16903,7 @@ msgid "Searching the server…"
 msgstr "Iskanje po strežniku…"
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Searching…"
 msgstr "Iskanje…"
@@ -16895,6 +17003,12 @@ msgstr "Izberite osebo"
 #, fuzzy
 msgid "Select a task"
 msgstr "Izberite opravilo"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Select an email to track it."
+msgstr "Izberite e-poštno sporočilo, ki mu želite slediti."
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -18263,6 +18377,18 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr "Znova se prijavite v Microsoft, da prejmete pošto računa {account}: pritisnite Pošlji/prejmi"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to RISER"
+msgstr "Prijava v RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to this account first (Send/Receive)."
+msgstr "Najprej se prijavite v ta račun (Pošlji/prejmi)."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Sign in to your account"
@@ -18375,6 +18501,12 @@ msgstr "Podpisal(a):"
 #, fuzzy
 msgid "Signed in as"
 msgstr "Prijavljen kot"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Signed in to RISER as {name}"
+msgstr "Prijavljeni v RISER kot {name}"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19163,7 +19295,7 @@ msgid "System default"
 msgstr "Sistemsko privzeto"
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Table"
 msgstr "Tabela"
@@ -19467,6 +19599,12 @@ msgstr "Tega ni bilo mogoče premakniti."
 #, fuzzy
 msgid "That could not be saved."
 msgstr "Tega ni bilo mogoče shraniti."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "That couldn't be sent to RISER."
+msgstr "Tega ni bilo mogoče poslati v RISER."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -20981,6 +21119,12 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr "Prejemniki so se spremenili, medtem ko ste bili vprašani: sporočilo ni bilo poslano. Znova pritisnite Pošlji."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "The record search failed. Type to try again."
+msgstr "Iskanje zapisov ni uspelo. Tipkajte za ponoven poskus."
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 #, fuzzy
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
@@ -22345,6 +22489,12 @@ msgid "This build doesn't check for new versions."
 msgstr "Ta različica ne preverja novih različic."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This build has no RISER address"
+msgstr "Ta različica nima naslova RISER"
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This calendar can only be read: new items can't go to it"
@@ -22515,6 +22665,42 @@ msgstr "Strežniki te domene nimajo samodejne nastavitve. Naslov strežnika vpi�
 #, fuzzy
 msgid "This draft is kept Encrypted."
 msgstr "Ta osnutek se hrani šifriran."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr "To e-poštno sporočilo nima Message-ID, zato ga RISER ne more najti."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr "Temu e-poštnemu sporočilu se že sledi v zapisu {table}, do katerega nimate dostopa."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked:"
+msgstr "Temu e-poštnemu sporočilu se že sledi:"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr "Temu e-poštnemu sporočilu se sledi v zapisu {table}, do katerega nimate dostopa."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked."
+msgstr "Temu e-poštnemu sporočilu se sledi."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked. It lives on the record timeline:"
+msgstr "Temu e-poštnemu sporočilu se sledi. Je na časovnici zapisa:"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -23490,11 +23676,45 @@ msgstr "Skupno število sporočil"
 msgid "Total size"
 msgstr "Skupna velikost"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track"
+msgstr "Sledi"
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+"Sledi\n"
+"v RISER"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track in RISER"
+msgstr "Sledi v RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracked. The email is now on the record timeline:"
+msgstr "Sledeno. E-poštno sporočilo je zdaj na časovnici zapisa:"
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Tracking"
 msgstr "Sledenje"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracking…"
+msgstr "Sledenje…"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -23545,7 +23765,7 @@ msgid "Try Signing In Again"
 msgstr "Znova se prijavi"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Try again"
 msgstr "Poskusi znova"
@@ -23833,6 +24053,18 @@ msgstr "Odjavljanje…"
 #, fuzzy
 msgid "Untitled"
 msgstr "Brez naslova"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untrack"
+msgstr "Prenehaj slediti"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untracking…"
+msgstr "Prenehavanje sledenja…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24289,6 +24521,12 @@ msgstr "To, kar je v odložišču sistema, ni ta sestanek"
 #, fuzzy
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
 msgstr "Kar je zdaj shranjeno v tem brskalniku in ni nabiralnik iz tega okna, bo izgubljeno."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "What is this email about?"
+msgstr "O čem govori to e-poštno sporočilo?"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24835,6 +25073,12 @@ msgid "You forwarded this message."
 msgstr "To sporočilo je posredovano."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "You have no tables to file email on in RISER."
+msgstr "V RISER nimate tabel, v katere bi lahko vložili e-pošto."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "You haven't answered this invitation yet."
@@ -24901,10 +25145,16 @@ msgid "You tentatively accepted this meeting."
 msgstr "To srečanje je pogojno sprejeto."
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 #, fuzzy
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
 msgstr "Delate brez povezave. Če se želite povezati, izklopite Delo brez povezave (Pošlji/prejmi)."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
+msgstr "Vaša prijava v Microsoft je potekla. Znova se prijavite v ta račun (Pošlji/prejmi)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -31196,7 +31446,7 @@ msgstr[2] "{n} od njih so srečanja s povabljenimi osebami: če jih premaknete, 
 msgstr[3] "{n} od njih je srečanj s povabljenimi osebami: če jih premaknete, jim strežnik računa pošlje povabila po pošti."
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "{n} of {total}"
 msgstr "{n} od {total}"

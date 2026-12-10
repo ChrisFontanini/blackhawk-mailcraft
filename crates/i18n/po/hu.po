@@ -3837,6 +3837,12 @@ msgid "Checked with its certification authority"
 msgstr "A tanúsító hatóságnál ellenőrizte"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Checking RISER…"
+msgstr "RISER ellenőrzése…"
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
 msgid "Checking for a new version…"
@@ -4107,6 +4113,12 @@ msgid "Clear the flag"
 msgstr "Jelölő törlése"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Click again to confirm"
+msgstr "Kattints újra a megerősítéshez"
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 #, fuzzy
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
@@ -4339,6 +4351,12 @@ msgstr "A kiszolgálók megerősítése"
 #, fuzzy
 msgid "Confirm servers"
 msgstr "A kiszolgálók megerősítése"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Confirm this mailbox's servers first."
+msgstr "Előbb erősítsd meg a postafiók kiszolgálóit."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/exchange.rs crates/ui-egui/src/calendar_view.rs
@@ -5957,6 +5975,12 @@ msgid "Drafts"
 msgstr "Piszkozatok"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Drafts can't be tracked. Send the email first."
+msgstr "Piszkozat nem követhető. Előbb küldd el az e-mailt."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -6225,6 +6249,12 @@ msgstr "E-mail-cím (nem kötelező)"
 #, fuzzy
 msgid "Email addresses, one per line"
 msgstr "E-mail-címek, soronként egy"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
+msgstr "Megosztott postafiókban lévő e-mail innen nem követhető. Kövesd a saját postafiókodból."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -8159,7 +8189,7 @@ msgid "Hold Unsent Mail"
 msgstr "A nem küldött levelek megtartása"
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Home"
 msgstr "Kezdőlap"
@@ -11931,7 +11961,7 @@ msgid "Newest on top"
 msgstr "Legújabb a tetején"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Next"
 msgstr "Következő"
@@ -12317,6 +12347,12 @@ msgstr "Nem nyitják ki a postafiókát."
 #, fuzzy
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
 msgstr "Nem változtattak postafiókon vagy meglévő igazolványokon. Próbálja újra, vagy térjen vissza a fiókbeállítások és válasszon egy másik bejelentkezési módszert."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "No matches"
+msgstr "Nincs találat"
 
 #. interface
 #: crates/ui-egui/src/reading/select.rs
@@ -13380,6 +13416,12 @@ msgstr "Innen csak a levélben történő leiratkozás küldhető el: az egykatt
 msgid "Only confirm if you know these servers."
 msgstr "Csak akkor erősítse meg, ha ismeri ezeket a szervereket."
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr "RISER-ben csak a saját munkahelyi Microsoft 365-postafiókod e-mailjei követhetők."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
@@ -14341,6 +14383,12 @@ msgid "Pick a date"
 msgstr "Válasszon dátumot"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Pick a table first"
+msgstr "Előbb válassz táblázatot"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Pick a time"
@@ -14637,7 +14685,7 @@ msgid "Preview lines in the message list"
 msgstr "Előnézeti sorok az üzenetlistában"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Previous"
 msgstr "Előző"
@@ -14908,6 +14956,60 @@ msgstr "Gyors hozzáférés"
 msgid "Quit MailCraft"
 msgstr "Kilépés MailCraft"
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "RISER"
+msgstr "RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER couldn't be reached."
+msgstr "A RISER nem érhető el."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER didn't accept your sign-in."
+msgstr "A RISER nem fogadta el a bejelentkezésedet."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER isn't available right now. Try again later."
+msgstr "A RISER most nem érhető el. Próbáld újra később."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER needs your permission first."
+msgstr "A RISER-nek előbb szüksége van az engedélyedre."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER refused the request."
+msgstr "A RISER elutasította a kérést."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr "A RISER {riser} néven jelentkeztet be, de ez a postafiók: {mailbox}."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER took too long to answer."
+msgstr "A RISER túl sokáig nem válaszolt."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr "A MailCraft nem érti a RISER válaszát."
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 #, fuzzy
@@ -15147,6 +15249,12 @@ msgstr "Csatlakozás a Google-hoz"
 #, fuzzy
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
 msgstr "Ha a bejelentkezése lejárt, vagy visszavonásra került, a Google-lal való kapcsolatfelvételt követően a letöltött levelezési és fiókbeállítások a helyén maradnak."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Record"
+msgstr "Rekord"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16580,7 +16688,7 @@ msgid "Scripts and agents"
 msgstr "Szkriptek és ügynökök"
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Search"
 msgstr "Keresés"
@@ -16708,7 +16816,7 @@ msgid "Searching the server…"
 msgstr "A szerver keresése…"
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Searching…"
 msgstr "Keresés…"
@@ -16808,6 +16916,12 @@ msgstr "Válasszon névjegyet"
 #, fuzzy
 msgid "Select a task"
 msgstr "Válasszon feladatot"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Select an email to track it."
+msgstr "Válassz ki egy e-mailt a követéséhez."
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -18168,6 +18282,18 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr "Jelentkezz be a Microsoft-hoz, hogy megkapd a {account} levelét: nyomja meg a Send/Receive gombot"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to RISER"
+msgstr "Bejelentkezés a RISER-be"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to this account first (Send/Receive)."
+msgstr "Előbb jelentkezz be ebbe a fiókba (Küldés/fogadás)."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Sign in to your account"
@@ -18280,6 +18406,12 @@ msgstr "Aláírva:"
 #, fuzzy
 msgid "Signed in as"
 msgstr "Bejelentkezve mint"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Signed in to RISER as {name}"
+msgstr "Bejelentkezve a RISER-be mint {name}"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19068,7 +19200,7 @@ msgid "System default"
 msgstr "Rendszer alapértelmezése"
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Table"
 msgstr "Táblázat"
@@ -19372,6 +19504,12 @@ msgstr "Nem sikerült áthelyezni."
 #, fuzzy
 msgid "That could not be saved."
 msgstr "Ezt nem sikerült menteni."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "That couldn't be sent to RISER."
+msgstr "Ezt nem lehetett elküldeni a RISER-nek."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -20880,6 +21018,12 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr "A címzettek megváltoztak, miközben kérdeztük: az üzenet nem lett elküldve. Nyomja meg újra a Küldés gombot."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "The record search failed. Type to try again."
+msgstr "A rekordkeresés sikertelen. Gépelj az újrapróbáláshoz."
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 #, fuzzy
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
@@ -22228,6 +22372,12 @@ msgid "This build doesn't check for new versions."
 msgstr "A MailCraft ezen verziója nem keres frissítéseket."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This build has no RISER address"
+msgstr "Ennek a kiadásnak nincs RISER-címe"
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This calendar can only be read: new items can't go to it"
@@ -22384,6 +22534,42 @@ msgstr "A domain szervereinek nincs automatikus beállítása. Írja be a szerve
 #, fuzzy
 msgid "This draft is kept Encrypted."
 msgstr "Ez a piszkozat titkosítva marad."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr "Ennek az e-mailnek nincs Message-ID-ja, így a RISER nem találja meg."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr "Ezt az e-mailt már követik egy {table} rekordon, amelyhez nincs hozzáférésed."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked:"
+msgstr "Ezt az e-mailt már követik:"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr "Ezt az e-mailt egy {table} rekordon követik, amelyhez nincs hozzáférésed."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked."
+msgstr "Ezt az e-mailt követik."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked. It lives on the record timeline:"
+msgstr "Ezt az e-mailt követik. A rekord idővonalán található:"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -23351,11 +23537,45 @@ msgstr "Összes üzenet"
 msgid "Total size"
 msgstr "Teljes méret"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track"
+msgstr "Követés"
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+"Követés\n"
+"a RISER-ben"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track in RISER"
+msgstr "Követés a RISER-ben"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracked. The email is now on the record timeline:"
+msgstr "Követve. Az e-mail most már a rekord idővonalán van:"
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Tracking"
 msgstr "Nyomon követés"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracking…"
+msgstr "Követés…"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -23406,7 +23626,7 @@ msgid "Try Signing In Again"
 msgstr "Próbáljon újra bejelentkezni!"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Try again"
 msgstr "Próbáld újra."
@@ -23692,6 +23912,18 @@ msgstr "Leiratkozás…"
 #, fuzzy
 msgid "Untitled"
 msgstr "Cím nélkül"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untrack"
+msgstr "Követés megszüntetése"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untracking…"
+msgstr "Követés megszüntetése…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24142,6 +24374,12 @@ msgstr "Ami a rendszer vágólapján van, az nem ez a találkozó"
 #, fuzzy
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
 msgstr "Ami most ebben a böngészőben tárolva van, és nem az ebben az ablakban lévő postafiók, elvész."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "What is this email about?"
+msgstr "Miről szól ez az e-mail?"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24682,6 +24920,12 @@ msgid "You forwarded this message."
 msgstr "Továbbította ezt az üzenetet."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "You have no tables to file email on in RISER."
+msgstr "Nincs olyan táblázatod a RISER-ben, amelybe e-mailt iktathatnál."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "You haven't answered this invitation yet."
@@ -24748,10 +24992,16 @@ msgid "You tentatively accepted this meeting."
 msgstr "Feltételesen elfogadta ezt az értekezletet."
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 #, fuzzy
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
 msgstr "Kapcsold ki a munka offline (Küld / Fogadja) kapcsolódni."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
+msgstr "A Microsoft-bejelentkezésed lejárt. Jelentkezz be újra ebbe a fiókba (Küldés/fogadás)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -30829,7 +31079,7 @@ msgstr[0] "Ebből {n} esemény meghívottakkal szervezett értekezlet. Áthelyez
 msgstr[1] "Ebből {n} esemény meghívottakkal szervezett értekezlet. Áthelyezéskor a fiók kiszolgálója e-mailben elküldi nekik a meghívót."
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "{n} of {total}"
 msgstr "{n} / {total}"

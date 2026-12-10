@@ -113,6 +113,8 @@ mod printers;
 mod quit;
 #[cfg(target_os = "macos")]
 mod quit_macos;
+#[cfg(feature = "riser")]
+mod riser;
 #[cfg(test)]
 mod rules_job_tests;
 mod secrets;
@@ -1258,6 +1260,8 @@ fn services(
     #[cfg(target_os = "linux")]
     let goa_ctx = ctx.clone();
     let revoke_ctx = ctx.clone();
+    #[cfg(feature = "riser")]
+    let riser_host = riser::host(&ctx);
     let (sync_ctx, sign_in_ctx, graph_ctx, mx_ctx, test_ctx) = (ctx.clone(), ctx.clone(), ctx.clone(), ctx.clone(), ctx);
     let sync_cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let cancel = sync_cancel.clone();
@@ -1589,6 +1593,8 @@ fn services(
                 background(&report_ctx, "problem report", move || mailcraft_net::report::send(&report))
             }) as Box<dyn Fn(_) -> _>
         }),
+        #[cfg(feature = "riser")]
+        riser: riser_host,
         microsoft_client_id: microsoft_client_id(),
         google_client_id: google_client_id(),
         google_client_secret: google_client_secret(),

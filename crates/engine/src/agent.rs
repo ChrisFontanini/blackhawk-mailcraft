@@ -736,6 +736,8 @@ const NEVER: &[&str] = &[
     "sync.graphSearchRequest",
     "sync.applyGraphSearch",
     "ui.moreResultsOnServer",
+    // Track in RISER (the Blackhawk build) files the email in another system: the owner's alone.
+    "ui.riserTrack",
     "sync.holdSends",
     "sync.eventChanges",
     "sync.applyEventChanges",

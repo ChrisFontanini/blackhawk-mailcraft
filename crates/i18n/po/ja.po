@@ -3835,6 +3835,12 @@ msgid "Checked with its certification authority"
 msgstr "認証局で確認済み"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Checking RISER…"
+msgstr "RISER を確認しています…"
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
 msgid "Checking for a new version…"
@@ -4105,6 +4111,12 @@ msgid "Clear the flag"
 msgstr "フラグをクリアする"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Click again to confirm"
+msgstr "もう一度クリックして確定"
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 #, fuzzy
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
@@ -4337,6 +4349,12 @@ msgstr "サーバーの確認"
 #, fuzzy
 msgid "Confirm servers"
 msgstr "サーバーの確認"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Confirm this mailbox's servers first."
+msgstr "先にこのメールボックスのサーバーを確認してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/exchange.rs crates/ui-egui/src/calendar_view.rs
@@ -5959,6 +5977,12 @@ msgid "Drafts"
 msgstr "下書き"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Drafts can't be tracked. Send the email first."
+msgstr "下書きは追跡できません。先にメールを送信してください。"
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -6227,6 +6251,12 @@ msgstr "メール アドレス (省略可)"
 #, fuzzy
 msgid "Email addresses, one per line"
 msgstr "メール アドレス (1 行に 1 件)"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
+msgstr "共有メールボックスのメールはここから追跡できません。自分のメールボックスから追跡してください。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -8159,7 +8189,7 @@ msgid "Hold Unsent Mail"
 msgstr "未送信のメールを保留"
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Home"
 msgstr "ホーム"
@@ -11930,7 +11960,7 @@ msgid "Newest on top"
 msgstr "新しい順"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Next"
 msgstr "次へ"
@@ -12316,6 +12346,12 @@ msgstr "開いているメールボックスはありません"
 #, fuzzy
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
 msgstr "メールボックスと既存の資格情報は変更されていません。もう一度試すか、アカウント設定に戻して別のサインイン方法を選んでください。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "No matches"
+msgstr "一致するものはありません"
 
 #. interface
 #: crates/ui-egui/src/reading/select.rs
@@ -13379,6 +13415,12 @@ msgstr "ここから送信できるのは、メールによる配信停止のみ
 msgid "Only confirm if you know these servers."
 msgstr "これらのサーバーに心当たりがある場合のみ確認してください。"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr "RISER で追跡できるのは、自分の Microsoft 365 職場用メールボックスのメールだけです。"
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
@@ -14339,6 +14381,12 @@ msgid "Pick a date"
 msgstr "日付を選択"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Pick a table first"
+msgstr "先に表を選択してください"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Pick a time"
@@ -14635,7 +14683,7 @@ msgid "Preview lines in the message list"
 msgstr "メッセージ一覧のプレビュー行数"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Previous"
 msgstr "前へ"
@@ -14905,6 +14953,60 @@ msgstr "クイック アクセス"
 msgid "Quit MailCraft"
 msgstr "MailCraft の終了"
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "RISER"
+msgstr "RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER couldn't be reached."
+msgstr "RISER に接続できませんでした。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER didn't accept your sign-in."
+msgstr "RISER がサインインを受け付けませんでした。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER isn't available right now. Try again later."
+msgstr "RISER は現在利用できません。後でもう一度お試しください。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER needs your permission first."
+msgstr "先に RISER へのアクセス許可が必要です。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER refused the request."
+msgstr "RISER が要求を拒否しました。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr "RISER には {riser} としてサインインしていますが、このメールボックスは {mailbox} です。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER took too long to answer."
+msgstr "RISER の応答に時間がかかりすぎました。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr "RISER の応答を MailCraft が理解できませんでした。"
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 #, fuzzy
@@ -15146,6 +15248,12 @@ msgstr "Google で再接続"
 #, fuzzy
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
 msgstr "サインインの有効期限が切れた場合や取り消された場合は、Google で再接続してください。ダウンロード済みのメールとアカウント設定はそのまま残ります。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Record"
+msgstr "レコード"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16580,7 +16688,7 @@ msgid "Scripts and agents"
 msgstr "スクリプトとエージェント"
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Search"
 msgstr "検索"
@@ -16708,7 +16816,7 @@ msgid "Searching the server…"
 msgstr "サーバーを検索しています…"
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Searching…"
 msgstr "検索しています…"
@@ -16808,6 +16916,12 @@ msgstr "連絡先を選択"
 #, fuzzy
 msgid "Select a task"
 msgstr "タスクを選択"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Select an email to track it."
+msgstr "追跡するメールを選択してください。"
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -18170,6 +18284,18 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr "{account}のメールを取得するには、Microsoft に再度サインインしてください: 送受信を押します"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to RISER"
+msgstr "RISER にサインイン"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to this account first (Send/Receive)."
+msgstr "先にこのアカウントにサインインしてください (送受信)。"
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Sign in to your account"
@@ -18282,6 +18408,12 @@ msgstr "署名者:"
 #, fuzzy
 msgid "Signed in as"
 msgstr "サインイン名"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Signed in to RISER as {name}"
+msgstr "RISER に {name} としてサインイン中"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19070,7 +19202,7 @@ msgid "System default"
 msgstr "システムの既定"
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Table"
 msgstr "表"
@@ -19374,6 +19506,12 @@ msgstr "移動できませんでした。"
 #, fuzzy
 msgid "That could not be saved."
 msgstr "保存できませんでした。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "That couldn't be sent to RISER."
+msgstr "RISER に送信できませんでした。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -20879,6 +21017,12 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr "確認中に宛先が変わったため、送信されませんでした。もう一度［送信］を押してください。"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "The record search failed. Type to try again."
+msgstr "レコードの検索に失敗しました。入力して再試行してください。"
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 #, fuzzy
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
@@ -22219,6 +22363,12 @@ msgid "This build doesn't check for new versions."
 msgstr "このビルドは新しいバージョンの確認を行いません。"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This build has no RISER address"
+msgstr "このビルドには RISER のアドレスがありません"
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This calendar can only be read: new items can't go to it"
@@ -22368,6 +22518,42 @@ msgstr "このドメインのサーバーには自動セットアップがあり
 #, fuzzy
 msgid "This draft is kept Encrypted."
 msgstr "この下書きは暗号化して保存されます。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr "このメールには Message-ID がないため、RISER で見つけられません。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr "このメールは、アクセス権のない {table} レコードで既に追跡されています。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked:"
+msgstr "このメールは既に追跡されています:"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr "このメールは、アクセス権のない {table} レコードで追跡されています。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked."
+msgstr "このメールは追跡されています。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked. It lives on the record timeline:"
+msgstr "このメールは追跡されています。レコードのタイムラインにあります:"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -23334,11 +23520,45 @@ msgstr "メッセージの合計"
 msgid "Total size"
 msgstr "合計サイズ"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track"
+msgstr "追跡"
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+"RISER で\n"
+"追跡"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track in RISER"
+msgstr "RISER で追跡"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracked. The email is now on the record timeline:"
+msgstr "追跡しました。メールはレコードのタイムラインに追加されました:"
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Tracking"
 msgstr "追跡"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracking…"
+msgstr "追跡しています…"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -23389,7 +23609,7 @@ msgid "Try Signing In Again"
 msgstr "サインインを再試行"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Try again"
 msgstr "再試行"
@@ -23674,6 +23894,18 @@ msgstr "配信を停止しています…"
 #, fuzzy
 msgid "Untitled"
 msgstr "無題"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untrack"
+msgstr "追跡を解除"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untracking…"
+msgstr "追跡を解除しています…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24121,6 +24353,12 @@ msgstr "システムのクリップボードにあるものは、この予定で
 #, fuzzy
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
 msgstr "このブラウザーに今保存されている、このウィンドウのものではないメールボックスは失われます。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "What is this email about?"
+msgstr "このメールは何に関するものですか?"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24661,6 +24899,12 @@ msgid "You forwarded this message."
 msgstr "このメッセージを転送しました。"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "You have no tables to file email on in RISER."
+msgstr "RISER にメールを登録できる表がありません。"
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "You haven't answered this invitation yet."
@@ -24727,10 +24971,16 @@ msgid "You tentatively accepted this meeting."
 msgstr "この会議を仮承諾しました。"
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 #, fuzzy
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
 msgstr "オフライン作業中です。接続するには、オフライン作業 (送受信) をオフにしてください。"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
+msgstr "Microsoft へのサインインの有効期限が切れました。このアカウントにもう一度サインインしてください (送受信)。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -30701,7 +30951,7 @@ msgid_plural "{n} of them are meetings with people invited: moving those makes t
 msgstr[0] "そのうち {n} 件は出席者を招待した会議です。移動すると、アカウントのサーバーが招待をメールで送信します。"
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "{n} of {total}"
 msgstr "{n} / {total}"

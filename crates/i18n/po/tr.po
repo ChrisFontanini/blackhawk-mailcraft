@@ -3842,6 +3842,12 @@ msgid "Checked with its certification authority"
 msgstr "Sertifika yetkilisiyle kontrol edildi"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Checking RISER…"
+msgstr "RISER denetleniyor…"
+
+#. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
 msgid "Checking for a new version…"
@@ -4112,6 +4118,12 @@ msgid "Clear the flag"
 msgstr "Bayrağı temizle"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Click again to confirm"
+msgstr "Onaylamak için yeniden tıklayın"
+
+#. interface
 #: crates/ui-egui/src/compose.rs
 #, fuzzy
 msgid "Click here to choose the certificate or key to sign with, or turn Sign off"
@@ -4344,6 +4356,12 @@ msgstr "Sunucuları Onayla"
 #, fuzzy
 msgid "Confirm servers"
 msgstr "Sunucuları onayla"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Confirm this mailbox's servers first."
+msgstr "Önce bu posta kutusunun sunucularını onaylayın."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/exchange.rs crates/ui-egui/src/calendar_view.rs
@@ -5968,6 +5986,12 @@ msgid "Drafts"
 msgstr "Taslaklar"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Drafts can't be tracked. Send the email first."
+msgstr "Taslaklar izlenemez. Önce e-postayı gönderin."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -6236,6 +6260,12 @@ msgstr "E-posta adresi (isteğe bağlı)"
 #, fuzzy
 msgid "Email addresses, one per line"
 msgstr "E-posta adresleri, her satıra bir tane"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Email in a shared mailbox can't be tracked from here. Track it from your own mailbox."
+msgstr "Paylaşılan posta kutusundaki e-posta buradan izlenemez. Kendi posta kutunuzdan izleyin."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -8180,7 +8210,7 @@ msgid "Hold Unsent Mail"
 msgstr "Gönderilmemiş Postayı Beklet"
 
 #. interface, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/category.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/followup.rs crates/engine/src/cmd/gmail_move.rs crates/engine/src/cmd/junk.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/snooze.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/view.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Home"
 msgstr "Giriş"
@@ -11956,7 +11986,7 @@ msgid "Newest on top"
 msgstr "En yeniler üstte"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Next"
 msgstr "Sonraki"
@@ -12342,6 +12372,12 @@ msgstr "Açılmakta olan posta kutusu yok"
 #, fuzzy
 msgid "No mailbox or existing credentials were changed. Try again, or return to account settings and choose another sign-in method."
 msgstr "Hiçbir posta kutusu veya mevcut kimlik bilgisi değiştirilmedi. Tekrar deneyin veya hesap ayarlarına dönüp başka bir oturum açma yöntemi seçin."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "No matches"
+msgstr "Eşleşme yok"
 
 #. interface
 #: crates/ui-egui/src/reading/select.rs
@@ -13405,6 +13441,12 @@ msgstr "Buradan yalnızca e-posta ile abonelikten çıkma gönderilir: tek tıkl
 msgid "Only confirm if you know these servers."
 msgstr "Yalnızca bu sunucuları tanıyorsanız onaylayın."
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Only email in your own Microsoft 365 work mailbox can be tracked in RISER."
+msgstr "RISER'da yalnızca kendi Microsoft 365 iş posta kutunuzdaki e-postalar izlenebilir."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
@@ -14366,6 +14408,12 @@ msgid "Pick a date"
 msgstr "Bir tarih seçin"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Pick a table first"
+msgstr "Önce bir tablo seçin"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Pick a time"
@@ -14662,7 +14710,7 @@ msgid "Preview lines in the message list"
 msgstr "İleti listesindeki önizleme satırları"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Previous"
 msgstr "Önceki"
@@ -14933,6 +14981,60 @@ msgstr "Hızlı Erişim"
 msgid "Quit MailCraft"
 msgstr "MailCraft'tan Çık"
 
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "RISER"
+msgstr "RISER"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER couldn't be reached."
+msgstr "RISER'a ulaşılamadı."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER didn't accept your sign-in."
+msgstr "RISER oturum açmanızı kabul etmedi."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER isn't available right now. Try again later."
+msgstr "RISER şu anda kullanılamıyor. Daha sonra yeniden deneyin."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER needs your permission first."
+msgstr "RISER önce izninize ihtiyaç duyuyor."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER refused the request."
+msgstr "RISER isteği reddetti."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER signs you in as {riser}, but this mailbox is {mailbox}."
+msgstr "RISER sizi {riser} olarak oturum açtırıyor, ancak bu posta kutusu {mailbox}."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER took too long to answer."
+msgstr "RISER'ın yanıt vermesi çok uzun sürdü."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "RISER's answer wasn't one MailCraft understands."
+msgstr "MailCraft, RISER'ın yanıtını anlayamadı."
+
 #. command label
 #: crates/engine/src/cmd/followup.rs
 #, fuzzy
@@ -15174,6 +15276,12 @@ msgstr "Google ile Yeniden Bağlan"
 #, fuzzy
 msgid "Reconnect with Google if your sign-in expired or was revoked. Your downloaded mail and account settings stay in place."
 msgstr "Oturum açma süreniz dolduysa veya erişim iptal edildiyse Google ile yeniden bağlanın. İndirilen e-postalarınız ve hesap ayarlarınız korunur."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Record"
+msgstr "Kayıt"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16611,7 +16719,7 @@ msgid "Scripts and agents"
 msgstr "Betikler ve aracılar"
 
 #. command label, interface, ribbon, ribbon location
-#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs
+#: crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Search"
 msgstr "Ara"
@@ -16739,7 +16847,7 @@ msgid "Searching the server…"
 msgstr "Sunucuda aranıyor…"
 
 #. interface
-#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs
+#: crates/ui-egui/src/address_book.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Searching…"
 msgstr "Aranıyor…"
@@ -16839,6 +16947,12 @@ msgstr "Bir kişi seçin"
 #, fuzzy
 msgid "Select a task"
 msgstr "Bir görev seçin"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Select an email to track it."
+msgstr "İzlemek için bir e-posta seçin."
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -18203,6 +18317,18 @@ msgid "Sign in to Microsoft again to get the mail of {account}: press Send/Recei
 msgstr "{account} hesabının postalarını almak için Microsoft'ta yeniden oturum açın: Gönder/Al düğmesine basın"
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to RISER"
+msgstr "RISER'da oturum aç"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Sign in to this account first (Send/Receive)."
+msgstr "Önce bu hesapta oturum açın (Gönder/Al)."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Sign in to your account"
@@ -18315,6 +18441,12 @@ msgstr "İmzalayan:"
 #, fuzzy
 msgid "Signed in as"
 msgstr "Oturum açılan hesap"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Signed in to RISER as {name}"
+msgstr "RISER'da {name} olarak oturum açıldı"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19103,7 +19235,7 @@ msgid "System default"
 msgstr "Sistem varsayılanı"
 
 #. interface, ribbon
-#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Table"
 msgstr "Tablo"
@@ -19407,6 +19539,12 @@ msgstr "Bu taşınamadı."
 #, fuzzy
 msgid "That could not be saved."
 msgstr "Bu kaydedilemedi."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "That couldn't be sent to RISER."
+msgstr "Bu, RISER'a gönderilemedi."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -20915,6 +21053,12 @@ msgid "The recipients changed while you were asked: it wasn't sent. Press Send a
 msgstr "Siz sorulurken alıcılar değişti: gönderilmedi. Yeniden Gönder'e basın."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "The record search failed. Type to try again."
+msgstr "Kayıt araması başarısız oldu. Yeniden denemek için yazın."
+
+#. interface
 #: crates/ui-egui/src/server_search.rs
 #, fuzzy
 msgid "The renewed sign-in could not be saved. It is kept for this session only."
@@ -22263,6 +22407,12 @@ msgid "This build doesn't check for new versions."
 msgstr "Bu derleme yeni sürümleri denetlemez."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This build has no RISER address"
+msgstr "Bu derlemede RISER adresi yok"
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This calendar can only be read: new items can't go to it"
@@ -22419,6 +22569,42 @@ msgstr "Bu alan adının sunucuları için otomatik kurulum yok. Sunucu ayarlar�
 #, fuzzy
 msgid "This draft is kept Encrypted."
 msgstr "Bu taslak Şifreli olarak saklanıyor."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email has no Message-ID, so RISER can't find it."
+msgstr "Bu e-postanın Message-ID'si yok, bu nedenle RISER onu bulamaz."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked against a {table} record you do not have access to."
+msgstr "Bu e-posta, erişiminiz olmayan bir {table} kaydında zaten izleniyor."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is already tracked:"
+msgstr "Bu e-posta zaten izleniyor:"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked against a {table} record you do not have access to."
+msgstr "Bu e-posta, erişiminiz olmayan bir {table} kaydında izleniyor."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked."
+msgstr "Bu e-posta izleniyor."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "This email is tracked. It lives on the record timeline:"
+msgstr "Bu e-posta izleniyor. Kaydın zaman çizelgesinde yer alıyor:"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -23388,11 +23574,45 @@ msgstr "Toplam ileti"
 msgid "Total size"
 msgstr "Toplam boyut"
 
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track"
+msgstr "İzle"
+
+#. ribbon
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid ""
+"Track in\n"
+"RISER"
+msgstr ""
+"RISER'da\n"
+"izle"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Track in RISER"
+msgstr "RISER'da izle"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracked. The email is now on the record timeline:"
+msgstr "İzleniyor. E-posta artık kaydın zaman çizelgesinde:"
+
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Tracking"
 msgstr "İzleme"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Tracking…"
+msgstr "İzleniyor…"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -23443,7 +23663,7 @@ msgid "Try Signing In Again"
 msgstr "Yeniden Oturum Açmayı Dene"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "Try again"
 msgstr "Yeniden dene"
@@ -23729,6 +23949,18 @@ msgstr "Abonelikten çıkılıyor…"
 #, fuzzy
 msgid "Untitled"
 msgstr "Adsız"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untrack"
+msgstr "İzlemeyi bırak"
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Untracking…"
+msgstr "İzleme bırakılıyor…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24179,6 +24411,12 @@ msgstr "Sistem panosundaki öğe bu randevu değil"
 #, fuzzy
 msgid "What is stored in this browser now, which isn't the mailbox in this window, is lost."
 msgstr "Şu an bu tarayıcıda saklanan ve bu penceredeki posta kutusu olmayan şey kaybolur."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "What is this email about?"
+msgstr "Bu e-posta ne hakkında?"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24723,6 +24961,12 @@ msgid "You forwarded this message."
 msgstr "Bu iletiyi ilettiniz."
 
 #. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "You have no tables to file email on in RISER."
+msgstr "RISER'da e-posta kaydedebileceğiniz tablo yok."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "You haven't answered this invitation yet."
@@ -24789,10 +25033,16 @@ msgid "You tentatively accepted this meeting."
 msgstr "Bu toplantıyı geçici olarak kabul ettiniz."
 
 #. interface, what a command says
-#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/send_receive.rs
+#: crates/engine/src/sync_driver/free_busy.rs crates/ui-egui/src/riser.rs crates/ui-egui/src/send_receive.rs
 #, fuzzy
 msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect."
 msgstr "Çevrimdışı çalışıyorsunuz. Bağlanmak için Çevrimdışı Çalış (Gönder / Al) seçeneğini kapatın."
+
+#. interface
+#: crates/ui-egui/src/riser.rs
+#, fuzzy
+msgid "Your Microsoft sign-in has ended. Sign in to this account again (Send/Receive)."
+msgstr "Microsoft oturumunuz sona erdi. Bu hesapta yeniden oturum açın (Gönder/Al)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -30869,7 +31119,7 @@ msgstr[0] "Bunlardan {n} tanesi kişilerin davet edildiği bir toplantıdır: ta
 msgstr[1] "Bunlardan {n} tanesi kişilerin davet edildiği toplantılardır: bunları taşımak, hesap sunucusunun onlara e-postayla davet göndermesine neden olur."
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/people_view.rs crates/ui-egui/src/riser.rs
 #, fuzzy
 msgid "{n} of {total}"
 msgstr "{n} / {total}"
