@@ -338,7 +338,13 @@ pub struct Outcome {
 /// A token for RISER, minted from `refresh` (the account's Microsoft refresh token) for `scope`.
 /// A sign-in that doesn't cover it is [`NetError::ConsentNeeded`].
 pub fn mint(scope: &str, oauth: &OAuth, refresh: &str) -> Result<Tokens, NetError> {
-    let endpoints = Endpoints { scope: format!("{scope} offline_access"), ..Endpoints::for_resource(oauth, Resource::Graph) };
+    mint_at(&Endpoints::for_resource(oauth, Resource::Graph), scope, oauth, refresh)
+}
+
+/// [`mint`] at `endpoints`' token endpoint: the directory `oauth` names (`/common` when it names
+/// none, which a single-tenant registration refuses).
+pub(crate) fn mint_at(endpoints: &Endpoints, scope: &str, oauth: &OAuth, refresh: &str) -> Result<Tokens, NetError> {
+    let endpoints = Endpoints { scope: format!("{scope} offline_access"), ..endpoints.clone() };
     oauth::refresh_for_at(&endpoints, oauth, refresh, Resource::Graph)
 }
 
