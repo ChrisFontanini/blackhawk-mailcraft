@@ -55,7 +55,11 @@ mod os {
     /// service is `MailCraft` and account `<key>#0`, and in the Secret Service an item whose
     /// `service` and `username` attributes are the two. (keyring 3, which 0.4 used, filed them
     /// alike; the attributes it added in the Secret Service are not searched on.)
+    #[cfg(not(feature = "riser"))]
     pub(super) const SERVICE: &str = "MailCraft";
+    /// The Blackhawk build files its own, so that it and MailCraft never take each other's.
+    #[cfg(feature = "riser")]
+    pub(super) const SERVICE: &str = "MailCraft for Blackhawk";
 
     /// Opens the system's store.
     type Connect = Box<dyn Fn() -> keyring_core::Result<Arc<CredentialStore>> + Send + Sync>;
@@ -279,7 +283,8 @@ mod tests {
             let mock = mock.clone();
             os::OsStore::with(Box::new(move || Ok(mock.clone())))
         };
-        let entry = |user: &str| mock.build("MailCraft", user, None).unwrap();
+        let entry = |user: &str| mock.build(os::SERVICE, user, None).unwrap();
+        #[cfg(not(feature = "riser"))]
         assert_eq!(os::SERVICE, "MailCraft");
 
         // Kept by an earlier version, in two pieces: found and put back together.

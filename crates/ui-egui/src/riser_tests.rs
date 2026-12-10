@@ -443,3 +443,24 @@ fn the_window_shows_the_record_and_untrack_asks_twice() {
     assert!(h.query_by_label("Click again to confirm").is_some());
     assert!(asked(&jobs).is_empty());
 }
+
+/// A Graph job that brought tokens without a refresh token leaves an entry that holds none: the
+/// window passes over it to the session's newest sign-in, and never takes the credential store's
+/// (which another program filing under the same name may have written) while the session has one.
+#[test]
+fn an_entry_without_a_refresh_token_is_passed_over_for_the_sessions_newest() {
+    let (mut app, account, _, jobs) = app();
+    app.tokens.insert(account, Tokens { access: "mail-access".into(), ..Default::default() });
+    app.graph_tokens.insert(account, Tokens { refresh: "graph-refresh".into(), ..Default::default() });
+    app.ui.remember_sign_in = true;
+    let key = MailApp::secret_key("refresh", app.session.mailbox.account(account).unwrap());
+    app.secret_cache.insert(key, "store-refresh".into());
+    app.execute(COMMAND, json!({})).unwrap();
+    drive(&mut app, NOW);
+    let job = reply(&jobs, &Call::WhoAmI, Ok(Answer::WhoAmI(who(EMAIL))));
+    assert_eq!(job.refresh, "graph-refresh");
+    // With nothing in the session, the store's is taken.
+    app.tokens.clear();
+    app.graph_tokens.clear();
+    assert_eq!(account_refresh(&app, account).as_deref(), Some("store-refresh"));
+}

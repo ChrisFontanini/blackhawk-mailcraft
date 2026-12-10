@@ -244,12 +244,18 @@ fn message_id(m: &Message) -> Option<String> {
     (id.len() > 2 && mailcraft_net::riser::is_message_id(&id)).then_some(id)
 }
 
-/// The account's own Microsoft refresh token: this session's, else the one the credential store
-/// gave (as a search on the server finds it).
+/// The account's own Microsoft refresh token: this session's (the mail sign-in's, else the one a
+/// Graph job last brought; an entry that holds none is passed over), else the one the credential
+/// store gave.
 fn account_refresh(app: &MailApp, account: Id) -> Option<String> {
-    let kept = app.tokens.get(&account).or(app.graph_tokens.get(&account)).map(|t| t.refresh.as_str());
+    let kept = session_refresh(app, account);
     let refresh = mailcraft_engine::sync_driver::refresh_token(kept, app.remembered("refresh", account));
     (!refresh.is_empty()).then_some(refresh)
+}
+
+/// This session's refresh token for `account`, when it has one.
+fn session_refresh(app: &MailApp, account: Id) -> Option<&str> {
+    [app.tokens.get(&account), app.graph_tokens.get(&account)].into_iter().flatten().map(|t| t.refresh.as_str()).find(|r| !r.is_empty())
 }
 
 /// Whether RISER's `who` is the owner of `a`: the same address, or the name the account signs in with.
@@ -372,6 +378,17 @@ fn start(app: &mut MailApp, account: Id, message: Option<Id>, what: What, call: 
     let held = if interactive { None } else { kept.and_then(|k| k.held.clone()) };
     let oauth = app.effective_oauth(oauth);
     let Some(host) = &app.services.riser else { return };
+    // Where the sign-in came from, by kind alone: never a token, an address or an id.
+    let source = if from.is_empty() {
+        "Microsoft's page"
+    } else if kept.and_then(|k| k.own_refresh.as_deref()) == Some(from.as_str()) {
+        "the RISER sign-in of this session"
+    } else if session_refresh(app, account) == Some(from.as_str()) {
+        "the account's sign-in in memory"
+    } else {
+        "the account's sign-in in the credential store"
+    };
+    log::debug!("RISER {what:?}: signing in with {source}, a RISER token held: {}", held.is_some());
     let job = RiserJob { oauth, refresh: from.clone(), login_hint, held, call, interactive, cancel: app.riser.cancel.clone() };
     let rx = (host.run)(job);
     app.riser.job = Some(Job { opening: app.session.openings(), account, message, what, from, interactive, rx });

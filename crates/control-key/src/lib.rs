@@ -13,19 +13,26 @@ mod proof_tests;
 #[cfg(test)]
 mod tests;
 
+/// The name of the app's folders (settings, cache): macOS and Windows, then elsewhere. The
+/// Blackhawk build (`riser`) keeps its own, so that it and MailCraft can live side by side.
+#[cfg(not(feature = "riser"))]
+pub const FOLDER: (&str, &str) = ("MailCraft", "mailcraft");
+#[cfg(feature = "riser")]
+pub const FOLDER: (&str, &str) = ("MailCraft for Blackhawk", "mailcraft-blackhawk");
+
 /// The app's settings folder (preferences, logs, key files): macOS
 /// `~/Library/Application Support/MailCraft`, Windows `%APPDATA%\MailCraft`, otherwise
 /// `$XDG_CONFIG_HOME/mailcraft` or `~/.config/mailcraft`.
 pub fn settings_dir() -> Option<PathBuf> {
     if cfg!(target_os = "macos") {
-        std::env::var_os("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/MailCraft"))
+        std::env::var_os("HOME").map(|h| PathBuf::from(h).join("Library/Application Support").join(FOLDER.0))
     } else if cfg!(windows) {
-        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("MailCraft"))
+        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join(FOLDER.0))
     } else {
         std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
-            .map(|c| c.join("mailcraft"))
+            .map(|c| c.join(FOLDER.1))
     }
 }
 

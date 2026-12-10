@@ -11,3 +11,7 @@ workspace = true
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # HMAC-SHA256 and random bytes for the app's proof of the key (already in the tree: rustls runs on it).
 ring = { workspace = true }
+
+[features]
+# The Blackhawk build (BLACKHAWK.md): folders of its own.
+riser = []
