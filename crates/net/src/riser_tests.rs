@@ -398,3 +398,12 @@ proptest! {
         }
     }
 }
+
+#[test]
+fn only_microsofts_code_is_logged_of_a_refusal() {
+    let refused = NetError::Proto(mailcraft_proto::ProtoError::Auth("AADSTS700082: The refresh token for dana@example.org has expired".into()));
+    assert_eq!(code_of(&refused), "AADSTS700082");
+    let bare = NetError::Proto(mailcraft_proto::ProtoError::Auth("the earlier sign-in is no longer good".into()));
+    assert_eq!(code_of(&bare), "refused, no AADSTS code");
+    assert_eq!(code_of(&NetError::ConsentNeeded("AADSTS65001".into())), "AADSTS65001");
+}

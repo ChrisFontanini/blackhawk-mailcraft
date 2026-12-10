@@ -12,7 +12,7 @@ workspace = true
 
 [features]
 # The Blackhawk build (BLACKHAWK.md): Track in RISER, and updates from Blackhawk's releases alone.
-riser = ["mailcraft-ui-egui/riser", "mailcraft-net/riser"]
+riser = ["mailcraft-ui-egui/riser", "mailcraft-net/riser", "mailcraft-control-key/riser"]
 
 [dependencies]
 mailcraft-time = { workspace = true }
