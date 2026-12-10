@@ -72,6 +72,8 @@ mod pinned;
 mod push;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod report;
+#[cfg(all(feature = "riser", not(target_arch = "wasm32")))]
+pub mod riser;
 #[cfg(not(target_arch = "wasm32"))]
 mod send;
 #[cfg(not(target_arch = "wasm32"))]
