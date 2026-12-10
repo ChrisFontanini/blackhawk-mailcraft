@@ -102,7 +102,10 @@ jobs:
         env:
           BASE: ${{ steps.plan.outputs.base }}
           UPSTREAM: ${{ steps.plan.outputs.upstream }}
-        run: bash .github/blackhawk/sync.sh rebase "$BASE" "$UPSTREAM"
+        # From a copy: the replay checks out other trees under it.
+        run: |
+          cp .github/blackhawk/sync.sh "$RUNNER_TEMP/sync.sh"
+          bash "$RUNNER_TEMP/sync.sh" rebase "$BASE" "$UPSTREAM"
       - name: Stop when the stack doesn't apply
         if: steps.rebase.outputs.conflict == 'true'
         run: |
