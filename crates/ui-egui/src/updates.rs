@@ -55,7 +55,11 @@ const DAY: i64 = 86_400;
 /// How long after a check that got none the next is tried (seconds).
 const AFTER_A_FAILURE: i64 = 3_600;
 /// The repository the build came from, whose releases are the ones told of.
+#[cfg(not(feature = "riser"))]
 const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
+/// The Blackhawk build tells of Blackhawk's releases.
+#[cfg(feature = "riser")]
+const REPOSITORY: &str = mailcraft_net::riser::RELEASES;
 /// The command that checks once.
 pub const CHECK: &str = "ui.checkForUpdates";
 /// The refusal of a check by an agent or a script while the daily check is off.
@@ -889,6 +893,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(feature = "riser"))]
     fn once_a_day_and_once_per_version() {
         let (host, services) = stand_in(Ok(release(&newer(), false)));
         let mut saved = UiState { update_check: UpdateCheck::On, ..Default::default() };

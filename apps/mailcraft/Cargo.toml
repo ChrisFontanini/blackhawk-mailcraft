@@ -10,6 +10,10 @@ description = "MailCraft desktop app"
 [lints]
 workspace = true
 
+[features]
+# The Blackhawk build (BLACKHAWK.md): Track in RISER, and updates from Blackhawk's releases alone.
+riser = ["mailcraft-ui-egui/riser", "mailcraft-net/riser"]
+
 [dependencies]
 mailcraft-time = { workspace = true }
 mailcraft-i18n = { workspace = true }

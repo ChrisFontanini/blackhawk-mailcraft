@@ -31,7 +31,11 @@ use crate::http::{self, Request, Url};
 /// that updates itself takes nothing that isn't (`update_download`). An empty one is no key:
 /// with neither, nothing is ever downloaded. `cargo xtask release-key new` prints both
 /// (docs/releasing.md).
+#[cfg(not(feature = "riser"))]
 pub const RELEASE_KEYS: [&str; 2] = ["Mu5RF5oJpFhDGfa5wpgznC39tDC8vbUbyNkiAMdluPQ=", "XV6WRgW06/mGhZCHhFVKMIEZDmLevQduZPLSj/UW5zI="];
+/// The Blackhawk build takes Blackhawk's keys alone (`riser::RELEASE_KEYS`).
+#[cfg(feature = "riser")]
+pub const RELEASE_KEYS: [&str; 2] = crate::riser::RELEASE_KEYS;
 
 /// The repository this build came from: `https://github.com/{owner}/{repo}`.
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
@@ -59,8 +63,14 @@ const MAX_ASSETS: usize = 200;
 /// build could run. `pre_releases`: the running build is a pre-release itself, so one is not
 /// passed over. Blocks for ten seconds at most, twenty when the new name isn't there yet.
 pub fn latest(pre_releases: bool) -> Result<Release, NetError> {
-    latest_of(API, &[RENAMED, REPOSITORY], pre_releases)
+    latest_of(API, ASKED, pre_releases)
 }
+
+/// The repositories [`latest`] asks, in turn: the Blackhawk build asks Blackhawk's alone.
+#[cfg(not(feature = "riser"))]
+pub(crate) const ASKED: &[&str] = &[RENAMED, REPOSITORY];
+#[cfg(feature = "riser")]
+pub(crate) const ASKED: &[&str] = &[crate::riser::RELEASES];
 
 /// [`latest_at`] for each of `repositories` in turn, moving on to the next only when GitHub
 /// has no release of one (a 404): any other answer, or none, is the answer.
@@ -542,6 +552,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(feature = "riser"))]
     fn the_shipped_release_keys_are_keys() {
         for key in RELEASE_KEYS {
             assert!(mailcraft_charset::base64::STANDARD.decode(key).is_ok_and(|k| k.len() == 32), "{key}");

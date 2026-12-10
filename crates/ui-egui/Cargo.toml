@@ -41,6 +41,11 @@ skrifa = { workspace = true }
 # A passphrase typed for importing a key, the key file, and a smartcard's PIN typed for a
 # Digital signature, overwritten when let go of (#30; already in the tree).
 zeroize = "1"
+# The Blackhawk build's Track in RISER (`riser`): the client's types and RISER's address.
+mailcraft-net = { workspace = true, optional = true }
+
+[features]
+riser = ["dep:mailcraft-net", "mailcraft-net/riser"]
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # Colour emoji from the system's emoji face, drawn in its own colours (#832).
