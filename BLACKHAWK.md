@@ -205,6 +205,10 @@ Small hunks in upstream files, each behind `#[cfg(feature = "riser")]` unless sa
   `package.ps1` also takes `-Features`. Not feature-gated: without the parameters, the MSI's
   tables are upstream's, bar the ProductCode each build draws.
 - `.github/workflows/blackhawk.yml` and `.github/blackhawk/sync.sh` (new): the sync.
+- `xtask/src/workflows.rs`: leaves `blackhawk.yml` out of `cargo xtask workflows`. Not
+  feature-gated. Those checks hold upstream's release process (started by hand on `main`, its
+  `release` environment and gate); the Blackhawk workflow releases on a schedule from
+  `blackhawk`, guarded by the `blackhawk-release` environment ("Releases").
 
 The RISER window is not a `Dialog`. Every dialog is a modal layer, and this window has to let you
 go on selecting email.

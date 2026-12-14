@@ -122,6 +122,9 @@ pub fn run(root: &Path) -> Result<(), String> {
         .filter_map(Result::ok)
         .map(|e| e.file_name().to_string_lossy().into_owned())
         .filter(|n| n.ends_with(".yml") || n.ends_with(".yaml"))
+        // Blackhawk build: these checks hold upstream's release process (by hand, on main, its
+        // `release` environment). The Blackhawk release workflow follows its own (BLACKHAWK.md).
+        .filter(|n| n != "blackhawk.yml")
         .collect();
     names.sort();
     let mut problems = Vec::new();
