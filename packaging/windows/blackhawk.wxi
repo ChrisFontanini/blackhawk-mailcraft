@@ -10,11 +10,17 @@
 <Include>
   <?define ProductName = "MailCraft for Blackhawk" ?>
   <?define UpgradeCode = "80F32688-0245-4B6B-9621-5D70074FB565" ?>
-  <?define AppComponentGuid = "4F2A9AF2-76FF-41C7-81F6-0ED7C6F8B140" ?>
-  <?define FileTypesComponentGuid = "B990C8D6-937E-46AC-89BD-850248205C41" ?>
+  <!-- New with the per-user install (0.18.1002): a component that moved to another folder and
+       hive is another component. With the GUIDs of the per-machine 0.18.1001, Windows Installer
+       counted these as still used by that install and left their registry values behind. -->
+  <?define AppComponentGuid = "5D0FF32F-84EC-4AF2-ACC6-6DF2F86B4D4E" ?>
+  <?define FileTypesComponentGuid = "622213BB-23A0-43F2-BEEF-98E67F24B563" ?>
   <?define UpdatePolicyComponentGuid = "339DDD81-D206-4541-B7FB-0F0ADA7EED0C" ?>
   <?define ExeName = "mailcraft-blackhawk.exe" ?>
   <?define AppUserModelId = "Blackhawk.MailCraft" ?>
   <?define ProgIdPrefix = "MailCraftBlackhawk" ?>
   <?define ProjectUrl = "https://github.com/ChrisFontanini/blackhawk-mailcraft" ?>
+  <!-- Per user: %LOCALAPPDATA%\Programs\MailCraft for Blackhawk and HKCU, so neither the install
+       nor an update asks for an administrator. -->
+  <?define Scope = "perUser" ?>
 </Include>

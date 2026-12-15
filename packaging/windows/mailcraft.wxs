@@ -17,7 +17,9 @@
 
   Another edition (`package.ps1 -Edition <name>`, `-d Edition=<name>`) defines its own names and
   codes in <name>.wxi beside this file (blackhawk.wxi, BLACKHAWK.md), so that it installs beside
-  MailCraft as another product; what it leaves undefined is MailCraft's, below.
+  MailCraft as another product; what it leaves undefined is MailCraft's, below. An edition may
+  also install per user (Scope = "perUser"): into %LOCALAPPDATA%\Programs, with its registry
+  values under HKCU, without an administrator prompt for the install or any update.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <?ifdef Edition ?>
@@ -32,12 +34,18 @@
   <?ifndef AppUserModelId ?><?define AppUserModelId = "MailCraft.MailCraft" ?><?endif?>
   <?ifndef ProgIdPrefix ?><?define ProgIdPrefix = "MailCraft" ?><?endif?>
   <?ifndef ProjectUrl ?><?define ProjectUrl = "https://github.com/UCSLabs/mailcraft" ?><?endif?>
+  <?ifndef Scope ?><?define Scope = "perMachine" ?><?endif?>
+  <?if $(var.Scope) = "perUser" ?>
+  <?define RegistryRoot = "HKCU" ?>
+  <?else?>
+  <?define RegistryRoot = "HKLM" ?>
+  <?endif?>
   <Package
       Name="$(var.ProductName)"
       Manufacturer="MailCraft contributors"
       Version="$(var.Version)"
       UpgradeCode="$(var.UpgradeCode)"
-      Scope="perMachine"
+      Scope="$(var.Scope)"
       Compressed="yes"
       Language="1033">
     <SummaryInformation Description="MailCraft mail and calendar" Manufacturer="MailCraft contributors" />
@@ -77,12 +85,21 @@
          by installing with DISABLEAUTOMATICUPDATES=1
          (`msiexec /i mailcraft-….msi DISABLEAUTOMATICUPDATES=1`): the policy value the program
          reads (HKLM\Software\Policies\MailCraft, DisableAutomaticUpdates = 1) is written, and
-         removed again with the program. A Group Policy can set the same value instead. -->
+         removed again with the program. A Group Policy can set the same value instead. A per-user
+         install can't write a machine's policy: only the Group Policy is left to it. -->
+    <?if $(var.Scope) = "perMachine" ?>
     <Property Id="DISABLEAUTOMATICUPDATES" Secure="yes" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)" />
     </StandardDirectory>
+    <?else?>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)" />
+      </Directory>
+    </StandardDirectory>
+    <?endif?>
     <StandardDirectory Id="ProgramMenuFolder" />
 
     <Feature Id="Main" Title="$(var.ProductName)" Level="1">
@@ -104,7 +121,12 @@
           </Shortcut>
         </File>
 
-        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\$(var.ExeName)" Value="[#MailcraftExe]" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\$(var.ExeName)" Value="[#MailcraftExe]" Type="string" />
+        <?if $(var.Scope) = "perUser" ?>
+        <!-- Folders in the user's profile go with the program (Programs only when it is empty). -->
+        <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        <RemoveFolder Id="RemoveUserProgramsFolder" Directory="UserProgramsFolder" On="uninstall" />
+        <?endif?>
       </Component>
 
       <!-- What MailCraft opens. Each file type gets a MailCraft ProgId (name, icon, open command)
@@ -118,63 +140,65 @@
            file or link to the window that is already open (apps/mailcraft/src/single_instance.rs).
            Removed again on uninstall. -->
       <Component Id="MailcraftFileTypes" Guid="$(var.FileTypesComponentGuid)">
-        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="$(var.ProductName)" Value="Software\$(var.ProductName)\Capabilities" Type="string" KeyPath="yes" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities" Name="ApplicationName" Value="$(var.ProductName)" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities" Name="ApplicationDescription" Value="Mail, calendar, contacts and tasks; opens messages, calendar files and contact cards." Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities" Name="ApplicationIcon" Value="&quot;[#MailcraftExe]&quot;,0" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)" Name="FriendlyAppName" Value="$(var.ProductName)" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\RegisteredApplications" Name="$(var.ProductName)" Value="Software\$(var.ProductName)\Capabilities" Type="string" KeyPath="yes" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities" Name="ApplicationName" Value="$(var.ProductName)" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities" Name="ApplicationDescription" Value="Mail, calendar, contacts and tasks; opens messages, calendar files and contact cards." Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities" Name="ApplicationIcon" Value="&quot;[#MailcraftExe]&quot;,0" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)" Name="FriendlyAppName" Value="$(var.ProductName)" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
 
         <ProgId Id="$(var.ProgIdPrefix).Message" Description="Email Message" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Message\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\.eml\OpenWithProgids" Name="$(var.ProgIdPrefix).Message" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".eml" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".eml" Value="$(var.ProgIdPrefix).Message" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Message\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\.eml\OpenWithProgids" Name="$(var.ProgIdPrefix).Message" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".eml" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".eml" Value="$(var.ProgIdPrefix).Message" Type="string" />
 
         <ProgId Id="$(var.ProgIdPrefix).Calendar" Description="iCalendar File" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Calendar\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\.ics\OpenWithProgids" Name="$(var.ProgIdPrefix).Calendar" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".ics" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".ics" Value="$(var.ProgIdPrefix).Calendar" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Calendar\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\.ics\OpenWithProgids" Name="$(var.ProgIdPrefix).Calendar" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".ics" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".ics" Value="$(var.ProgIdPrefix).Calendar" Type="string" />
 
         <ProgId Id="$(var.ProgIdPrefix).Contact" Description="vCard File" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Contact\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\.vcf\OpenWithProgids" Name="$(var.ProgIdPrefix).Contact" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".vcf" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".vcf" Value="$(var.ProgIdPrefix).Contact" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Contact\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\.vcf\OpenWithProgids" Name="$(var.ProgIdPrefix).Contact" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".vcf" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".vcf" Value="$(var.ProgIdPrefix).Contact" Type="string" />
 
         <ProgId Id="$(var.ProgIdPrefix).MailFolder" Description="Mail Folder File" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).MailFolder\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\.mbox\OpenWithProgids" Name="$(var.ProgIdPrefix).MailFolder" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".mbox" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).MailFolder\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\.mbox\OpenWithProgids" Name="$(var.ProgIdPrefix).MailFolder" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".mbox" Value="" Type="string" />
 
         <ProgId Id="$(var.ProgIdPrefix).Mailbox" Description="MailCraft Mailbox" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Mailbox\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\.mailcraft\OpenWithProgids" Name="$(var.ProgIdPrefix).Mailbox" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".mailcraft" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".mailcraft" Value="$(var.ProgIdPrefix).Mailbox" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\.mailcraft" Value="$(var.ProgIdPrefix).Mailbox" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Mailbox\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\.mailcraft\OpenWithProgids" Name="$(var.ProgIdPrefix).Mailbox" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\Applications\$(var.ExeName)\SupportedTypes" Name=".mailcraft" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\FileAssociations" Name=".mailcraft" Value="$(var.ProgIdPrefix).Mailbox" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\.mailcraft" Value="$(var.ProgIdPrefix).Mailbox" Type="string" />
 
         <!-- mailto: links. `URL Protocol` marks the ProgId as a link handler. -->
         <ProgId Id="$(var.ProgIdPrefix).Url.mailto" Description="$(var.ProductName) Mail Link" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Url.mailto" Name="URL Protocol" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Url.mailto\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\URLAssociations" Name="mailto" Value="$(var.ProgIdPrefix).Url.mailto" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Url.mailto" Name="URL Protocol" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Url.mailto\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\URLAssociations" Name="mailto" Value="$(var.ProgIdPrefix).Url.mailto" Type="string" />
 
         <!-- webcal: and webcals: links (#2914): a calendar on the web, which opens Subscribe to
              Internet Calendar with the address in it. Listed like mailto:, and no more a default. -->
         <ProgId Id="$(var.ProgIdPrefix).Url.webcal" Description="$(var.ProductName) Calendar Link" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcal" Name="URL Protocol" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcal\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\URLAssociations" Name="webcal" Value="$(var.ProgIdPrefix).Url.webcal" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcal" Name="URL Protocol" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcal\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\URLAssociations" Name="webcal" Value="$(var.ProgIdPrefix).Url.webcal" Type="string" />
         <ProgId Id="$(var.ProgIdPrefix).Url.webcals" Description="$(var.ProductName) Calendar Link" Icon="MailcraftExe" IconIndex="0" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcals" Name="URL Protocol" Value="" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcals\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\$(var.ProductName)\Capabilities\URLAssociations" Name="webcals" Value="$(var.ProgIdPrefix).Url.webcals" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcals" Name="URL Protocol" Value="" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\Classes\$(var.ProgIdPrefix).Url.webcals\shell\open\command" Value="&quot;[#MailcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="$(var.RegistryRoot)" Key="Software\$(var.ProductName)\Capabilities\URLAssociations" Name="webcals" Value="$(var.ProgIdPrefix).Url.webcals" Type="string" />
       </Component>
+      <?if $(var.Scope) = "perMachine" ?>
       <Component Id="MailcraftUpdatePolicy" Guid="$(var.UpdatePolicyComponentGuid)" Condition="DISABLEAUTOMATICUPDATES = 1">
         <RegistryValue Root="HKLM" Key="Software\Policies\$(var.ProductName)" Name="DisableAutomaticUpdates" Value="1" Type="integer" KeyPath="yes" />
       </Component>
+      <?endif?>
       <Component Id="MailcraftCli">
         <File Id="MailcraftCliExe" Source="$(var.BinDir)\mailcraft-cli.exe" KeyPath="yes" />
       </Component>

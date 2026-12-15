@@ -124,8 +124,8 @@ pub fn found() -> Install {
 #[cfg(target_os = "windows")]
 fn registered_path() -> Option<std::path::PathBuf> {
     use winreg::RegKey;
-    use winreg::enums::{HKEY_LOCAL_MACHINE, KEY_READ};
-    let key = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(APP_PATHS, KEY_READ).ok()?;
+    use winreg::enums::KEY_READ;
+    let key = RegKey::predef(APP_PATHS_ROOT).open_subkey_with_flags(APP_PATHS, KEY_READ).ok()?;
     let path: String = key.get_value("").ok()?;
     let path = path.trim().trim_matches('"');
     (!path.is_empty()).then(|| std::path::PathBuf::from(path))
@@ -138,6 +138,12 @@ const APP_PATHS: &str = r"Software\Microsoft\Windows\CurrentVersion\App Paths\ma
 /// so that each build finds its own entry when both are installed.
 #[cfg(all(target_os = "windows", feature = "riser"))]
 const APP_PATHS: &str = r"Software\Microsoft\Windows\CurrentVersion\App Paths\mailcraft-blackhawk.exe";
+/// The hive the `.msi` writes its App Paths entry in: the machine's for a per-machine install.
+#[cfg(all(target_os = "windows", not(feature = "riser")))]
+const APP_PATHS_ROOT: winreg::HKEY = winreg::enums::HKEY_LOCAL_MACHINE;
+/// The Blackhawk build's `.msi` installs per user (packaging/windows/blackhawk.wxi): the user's.
+#[cfg(all(target_os = "windows", feature = "riser"))]
+const APP_PATHS_ROOT: winreg::HKEY = winreg::enums::HKEY_CURRENT_USER;
 
 /// An `.msi` copy is the one the installer registered: the program is the file it names.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
