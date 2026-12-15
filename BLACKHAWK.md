@@ -221,6 +221,9 @@ Small hunks in upstream files, each behind `#[cfg(feature = "riser")]` unless sa
   feature-gated. Those checks hold upstream's release process (started by hand on `main`, its
   `release` environment and gate); the Blackhawk workflow releases on a schedule from
   `blackhawk`, guarded by the `blackhawk-release` environment ("Releases").
+- `Cargo.lock` and `fuzz/Cargo.lock`: `ecdsa` 0.17.0 → 0.17.1 (RUSTSEC-2026-0675), ahead of
+  upstream's release. The change is exactly upstream's (UCSLabs/mailcraft#2884), so the sync's
+  rebase drops the commit once an upstream tag carries it; if it conflicts instead, drop it.
 
 The RISER window is not a `Dialog`. Every dialog is a modal layer, and this window has to let you
 go on selecting email.
