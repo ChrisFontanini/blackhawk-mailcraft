@@ -279,23 +279,47 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           $msi = (Get-Item "dist/release/mailcraft-$env:VERSION-windows-x64.msi").FullName
+          # A per-user package: Windows Installer asks for no administrator (summary Word Count bit
+          # 8) and the package doesn't ask to install for all users (no ALLUSERS).
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $words = $installer.SummaryInformation($msi, 0).Property(15)
+          if (-not ($words -band 8)) { throw "the MSI asks for an administrator (Word Count $words)" }
+          $db = $installer.OpenDatabase($msi, 0)
+          $view = $db.OpenView("SELECT ``Value`` FROM ``Property`` WHERE ``Property`` = 'ALLUSERS'")
+          $view.Execute()
+          if ($view.Fetch()) { throw 'the MSI sets ALLUSERS' }
+          $view.Close()
           $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$msi`"", '/qn', '/norestart', '/l*v', "$env:RUNNER_TEMP\install.log") -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\install.log" -Tail 60; throw "install failed ($($p.ExitCode))" }
-          $dir = Join-Path $env:ProgramFiles 'MailCraft for Blackhawk'
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\MailCraft for Blackhawk'
           foreach ($f in 'mailcraft-blackhawk.exe', 'mailcraft-cli.exe') { if (-not (Test-Path (Join-Path $dir $f))) { throw "$f missing in $dir" } }
           $said = & (Join-Path $dir 'mailcraft-cli.exe') --version
           if ($said -ne "mailcraft-cli $env:VERSION") { throw "mailcraft-cli --version said '$said'" }
-          $entry = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object { $_.DisplayName -eq 'MailCraft for Blackhawk' }
-          if (-not $entry) { throw 'no installed-programs entry named MailCraft for Blackhawk' }
-          $entry | Format-List DisplayName, DisplayVersion, Publisher, PSChildName
-          if ($entry.DisplayVersion -ne $env:VERSION) { throw "installed as $($entry.DisplayVersion)" }
-          $paths = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft-blackhawk.exe'
+          # A per-user product has no Uninstall key of its own; Windows Installer lists it.
+          $codes = @($installer.RelatedProducts('{80F32688-0245-4B6B-9621-5D70074FB565}'))
+          if ($codes.Count -ne 1) { throw "$($codes.Count) installed products with Blackhawk's UpgradeCode" }
+          $code = $codes[0]
+          $name = $installer.ProductInfo($code, 'ProductName'); $version = $installer.ProductInfo($code, 'VersionString'); $context = $installer.ProductInfo($code, 'AssignmentType')
+          "installed: $name $version ($code), AssignmentType $context"
+          if ($name -ne 'MailCraft for Blackhawk') { throw "installed as '$name'" }
+          if ($version -ne $env:VERSION) { throw "installed as $version" }
+          if ($context -ne '0') { throw 'installed for the machine, not the user' }
+          $paths = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft-blackhawk.exe'
           if ((Get-ItemProperty $paths).'(default)' -ne (Join-Path $dir 'mailcraft-blackhawk.exe')) { throw 'the App Paths entry the program looks for is not its own' }
-          if (-not (Get-ItemProperty 'HKLM:\SOFTWARE\RegisteredApplications').'MailCraft for Blackhawk') { throw 'MailCraft for Blackhawk is not offered as a mail program' }
-          if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft.exe') { throw "the MSI registered upstream's App Paths entry" }
-          $p = Start-Process msiexec.exe -ArgumentList @('/x', $entry.PSChildName, '/qn', '/norestart') -Wait -PassThru
+          if (-not (Get-ItemProperty 'HKCU:\SOFTWARE\RegisteredApplications').'MailCraft for Blackhawk') { throw 'MailCraft for Blackhawk is not offered as a mail program' }
+          if (-not (Test-Path 'HKCU:\SOFTWARE\Classes\MailCraftBlackhawk.Url.mailto\shell\open\command')) { throw 'the mailto: handler is not in the user''s classes' }
+          foreach ($machine in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft-blackhawk.exe', 'HKLM:\SOFTWARE\MailCraft for Blackhawk', 'HKLM:\SOFTWARE\Classes\MailCraftBlackhawk.Message') {
+            if (Test-Path $machine) { throw "the per-user MSI wrote $machine" }
+          }
+          foreach ($upstream in 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft.exe', 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\mailcraft.exe') {
+            if (Test-Path $upstream) { throw "the MSI registered upstream's App Paths entry ($upstream)" }
+          }
+          $p = Start-Process msiexec.exe -ArgumentList @('/x', $code, '/qn', '/norestart') -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "uninstall failed ($($p.ExitCode))" }
-          if (Test-Path (Join-Path $dir 'mailcraft-blackhawk.exe')) { throw 'uninstall left mailcraft-blackhawk.exe behind' }
+          if (Test-Path $dir) { throw "uninstall left $dir behind" }
+          foreach ($left in $paths, 'HKCU:\SOFTWARE\Classes\MailCraftBlackhawk.Url.mailto', 'HKCU:\SOFTWARE\MailCraft for Blackhawk') {
+            if (Test-Path $left) { throw "uninstall left $left behind" }
+          }
       # Only the MSI is released (it is what updates itself): the portable zip stays here.
       - name: Hand the MSI on by digest
         id: seal

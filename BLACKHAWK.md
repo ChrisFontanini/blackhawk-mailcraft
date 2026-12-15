@@ -71,25 +71,34 @@ Tests: `cargo xtask ci` checks the upstream build. With the feature, run
 The Blackhawk MSI is another product: it installs beside upstream's MailCraft, and neither's
 installer, uninstaller or updates touch the other.
 
+It installs **per user** (`Scope = "perUser"` in `blackhawk.wxi`): into the user's own folder and
+registry, so neither the install nor the updates the program installs itself (`msiexec /i …
+/passive`) ask for an administrator. Each Windows user who uses it installs it. Two Windows
+settings would stop it: the Windows Installer policy "Prohibit User Installs", and an AppLocker
+or WDAC rule against unsigned programs in user folders (the build is unsigned).
+
 | | MailCraft | MailCraft for Blackhawk |
 |---|---|---|
 | Product name, Start menu entry | MailCraft | MailCraft for Blackhawk |
 | MSI UpgradeCode, component GUIDs | upstream's | `blackhawk.wxi`'s |
-| Install folder | `Program Files\MailCraft\mailcraft.exe` | `Program Files\MailCraft for Blackhawk\mailcraft-blackhawk.exe` |
-| App Paths entry (how the program knows it came from the MSI and may update itself) | `mailcraft.exe` | `mailcraft-blackhawk.exe` |
+| Installs for | every user of the computer (administrator prompt) | the user installing it (no prompt) |
+| Install folder | `Program Files\MailCraft\mailcraft.exe` | `%LOCALAPPDATA%\Programs\MailCraft for Blackhawk\mailcraft-blackhawk.exe` |
+| App Paths entry (how the program knows it came from the MSI and may update itself) | `mailcraft.exe`, in HKLM | `mailcraft-blackhawk.exe`, in HKCU |
 | Toast AppUserModelID | `MailCraft.MailCraft` | `Blackhawk.MailCraft` |
-| Update policy (`DisableAutomaticUpdates`, or `DISABLEAUTOMATICUPDATES=1` at install) | `HKLM\Software\Policies\MailCraft` | `HKLM\Software\Policies\MailCraft for Blackhawk` |
-| Default-apps registration, ProgIds | `MailCraft`, `MailCraft.*` | `MailCraft for Blackhawk`, `MailCraftBlackhawk.*` |
+| Update policy (`DisableAutomaticUpdates`) | `HKLM\Software\Policies\MailCraft`, also set by `DISABLEAUTOMATICUPDATES=1` at install | `HKLM\Software\Policies\MailCraft for Blackhawk`, by Group Policy only |
+| Default-apps registration, ProgIds | `MailCraft`, `MailCraft.*`, in HKLM | `MailCraft for Blackhawk`, `MailCraftBlackhawk.*`, in HKCU |
 | Settings, mailbox, logs; attachment cache | `%APPDATA%\MailCraft`; a `MailCraft` cache folder | `%APPDATA%\MailCraft for Blackhawk`; a `MailCraft for Blackhawk` cache folder |
 | Credential store entries | `MailCraft` | `MailCraft for Blackhawk` |
 | Updates from | UCSLabs/mailcraft, upstream's keys | this repository, Blackhawk's keys |
 
-The program reads the App Paths name, the AppUserModelID and the policy key under the `riser`
-feature; `blackhawk.wxi` and those three constants must change together.
+The program reads the App Paths name and hive, the AppUserModelID and the policy key under the
+`riser` feature; `blackhawk.wxi` and those constants must change together.
 
-What is still shared: the `.mailcraft` file type's default (`HKCR\.mailcraft`) is one value, so
-the MSI installed last owns it, and uninstalling either removes it. The window title, tray tooltip
-and About box say "MailCraft". The MSI's Publisher stays "MailCraft contributors".
+What is still shared: the `.mailcraft` file type's default. Blackhawk's is the user's
+(`HKCU\Software\Classes\.mailcraft`), which Windows prefers to MailCraft's machine-wide one, so
+for a user with both installed a mailbox file opens in MailCraft for Blackhawk until it is
+uninstalled. The window title, tray tooltip and About box say "MailCraft". The MSI's Publisher
+stays "MailCraft contributors".
 
 ## Versions
 
@@ -202,8 +211,11 @@ Small hunks in upstream files, each behind `#[cfg(feature = "riser")]` unless sa
   AppUserModelID and the update policy key of the Blackhawk MSI.
 - `packaging/windows/mailcraft.wxs`: every name and code is a WiX variable, MailCraft's by
   default; `package.ps1 -Edition blackhawk` reads Blackhawk's from `blackhawk.wxi` (new).
-  `package.ps1` also takes `-Features`. Not feature-gated: without the parameters, the MSI's
-  tables are upstream's, bar the ProductCode each build draws.
+  `package.ps1` also takes `-Features`. The scope is one too (`Scope`, MailCraft's
+  `perMachine` by default): a per-user package writes its registry values in HKCU instead of
+  HKLM and installs under `%LOCALAPPDATA%\Programs`, without the machine's update policy. Not
+  feature-gated: without the parameters, the MSI's tables are upstream's, bar the ProductCode
+  each build draws.
 - `.github/workflows/blackhawk.yml` and `.github/blackhawk/sync.sh` (new): the sync.
 - `xtask/src/workflows.rs`: leaves `blackhawk.yml` out of `cargo xtask workflows`. Not
   feature-gated. Those checks hold upstream's release process (started by hand on `main`, its
