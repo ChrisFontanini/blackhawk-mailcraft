@@ -24,6 +24,7 @@ use std::sync::atomic::AtomicBool;
 use std::time::Duration;
 
 use mailcraft_model::OAuth;
+use mailcraft_model::secret::Secret;
 use mailcraft_model::sync::{FRESH_MARGIN, Tokens};
 use serde_json::{Map, Value, json};
 
@@ -201,16 +202,6 @@ pub fn is_message_id(text: &str) -> bool {
     text.len() > 2 && text.len() <= MAX_MESSAGE_ID && text.starts_with('<') && text.ends_with('>') && text.bytes().all(|b| b.is_ascii_graphic())
 }
 
-/// A secret held in memory, which `Debug` never shows.
-#[derive(Clone, Default, PartialEq, Eq)]
-pub struct Secret(pub String);
-
-impl std::fmt::Debug for Secret {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(if self.0.is_empty() { "Secret(none)" } else { "Secret(…)" })
-    }
-}
-
 /// The RISER access token, held in memory only, never stored.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Held {
@@ -222,12 +213,12 @@ pub struct Held {
 impl Held {
     /// The token of `tokens`.
     pub fn of(tokens: &Tokens) -> Held {
-        Held { access: Secret(tokens.access.clone()), expires_at: tokens.expires_at }
+        Held { access: tokens.access.clone(), expires_at: tokens.expires_at }
     }
 
     /// Whether it is still good at `now`, with the margin every token is renewed before.
     pub fn fresh(&self, now: i64) -> bool {
-        !self.access.0.is_empty() && now.saturating_add(FRESH_MARGIN) < self.expires_at
+        !self.access.is_empty() && now.saturating_add(FRESH_MARGIN) < self.expires_at
     }
 }
 
@@ -400,7 +391,7 @@ pub fn run_signing_in(settings: &Settings, oauth: &OAuth, login_hint: &str, open
     };
     let mut outcome = run_at(&settings.base, Some(Held::of(&tokens)), call, mailcraft_time::now(), &mut || mint(settings, oauth, &tokens.refresh));
     if outcome.refresh.is_none() && !tokens.refresh.is_empty() {
-        outcome.refresh = Some(Secret(tokens.refresh));
+        outcome.refresh = Some(tokens.refresh);
     }
     outcome
 }
@@ -446,7 +437,7 @@ fn new_token(mint: &mut dyn FnMut() -> Result<Tokens, NetError>, refresh: &mut O
         return Err(Failure::Garbled);
     }
     if !tokens.refresh.is_empty() {
-        *refresh = Some(Secret(tokens.refresh.clone()));
+        *refresh = Some(tokens.refresh.clone());
     }
     Ok(Held::of(&tokens))
 }
@@ -528,7 +519,7 @@ impl Asked {
     }
 
     fn send(&self, token: &Held) -> Result<Answer, Sent> {
-        let bearer = format!("Bearer {}", token.access.0);
+        let bearer = format!("Bearer {}", token.access.as_str());
         let mut headers = vec![("Accept", "application/json"), ("Authorization", bearer.as_str())];
         if self.body.is_some() {
             headers.push(("Content-Type", "application/json"));

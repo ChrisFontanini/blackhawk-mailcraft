@@ -57,7 +57,7 @@ fn add(app: &mut MailApp, account: Id, message_id: &str, subject: &str) -> Id {
 }
 
 fn held(access: &str) -> Held {
-    Held { access: Secret(access.into()), expires_at: i64::MAX / 2 }
+    Held { access: access.into(), expires_at: i64::MAX / 2 }
 }
 
 fn who(email: &str) -> Identity {
@@ -332,7 +332,7 @@ fn a_rotated_refresh_token_goes_where_the_accounts_is_kept_and_the_riser_token_s
     let (mut app, account, _, jobs) = app();
     app.execute(COMMAND, json!({})).unwrap();
     drive(&mut app, NOW);
-    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who(EMAIL))), held: Some(held("minted")), refresh: Some(Secret("rotated".into())) };
+    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who(EMAIL))), held: Some(held("minted")), refresh: Some("rotated".into()) };
     reply_with(&jobs, &Call::WhoAmI, outcome);
     drive(&mut app, NOW);
     assert_eq!(app.tokens[&account].refresh, "rotated");
@@ -347,7 +347,7 @@ fn a_rotated_refresh_token_goes_where_the_accounts_is_kept_and_the_riser_token_s
     app.riser.job = None;
     drive(&mut app, NOW);
     app.tokens.get_mut(&account).unwrap().refresh = "signed-in-again".into();
-    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who(EMAIL))), held: Some(held("minted")), refresh: Some(Secret("late".into())) };
+    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who(EMAIL))), held: Some(held("minted")), refresh: Some("late".into()) };
     reply_with(&jobs, &Call::WhoAmI, outcome);
     drive(&mut app, NOW);
     assert_eq!(app.tokens[&account].refresh, "signed-in-again");
@@ -362,7 +362,7 @@ fn a_sign_in_that_doesnt_cover_riser_is_asked_on_microsofts_page_and_kept_for_th
     drive(&mut app, NOW);
     assert!(asked(&jobs).is_empty(), "no loop: the owner is asked");
     sign_in(&mut app);
-    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who(EMAIL))), held: Some(held("page")), refresh: Some(Secret("own-refresh".into())) };
+    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who(EMAIL))), held: Some(held("page")), refresh: Some("own-refresh".into()) };
     let job = reply_with(&jobs, &Call::WhoAmI, outcome);
     assert!(job.interactive && job.refresh.is_empty() && job.held.is_none());
     drive(&mut app, NOW);
@@ -376,8 +376,7 @@ fn a_sign_in_that_doesnt_cover_riser_is_asked_on_microsofts_page_and_kept_for_th
     app.riser.accounts.entry(account).or_default().trouble = Some(Failure::Consent);
     follow(&mut app);
     sign_in(&mut app);
-    let outcome =
-        Outcome { answer: Ok(Answer::WhoAmI(who("other@example.org"))), held: Some(held("page")), refresh: Some(Secret("their-refresh".into())) };
+    let outcome = Outcome { answer: Ok(Answer::WhoAmI(who("other@example.org"))), held: Some(held("page")), refresh: Some("their-refresh".into()) };
     reply_with(&jobs, &Call::WhoAmI, outcome);
     drive(&mut app, NOW);
     let kept = &app.riser.accounts[&account];

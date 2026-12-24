@@ -502,6 +502,7 @@ const KEEPERS: &[(&str, &str, &str)] = &[
     ("mobile/sync.rs", "take_renewed", "in place of the token the check began with alone"),
     ("mobile/sync_api.rs", "sign_in", PHONE),
     ("private_settings.rs", "key_from", "no token: the settings' key"),
+    ("riser.rs", "apply", "in place of the token the job began with alone (the Blackhawk build's RISER sign-in)"),
     ("rule_sync.rs", "poll_rules", "job_sign_in_held"),
     ("scheduling.rs", "poll_free_busy", "job_sign_in_held"),
     ("secret_read.rs", "poll_secret_read", "under the name it was read by; what was forgotten meanwhile is let go of"),

@@ -27,8 +27,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, TryRecvError};
 
 use egui::{RichText, Ui, vec2};
+use mailcraft_model::secret::Secret;
 use mailcraft_model::{Account, FolderKind, Id, Message, OAuthProvider};
-use mailcraft_net::riser::{Answer, Call, Failure, Held, Identity, Outcome, Record, Records, Regarding, Secret, Status, Target};
+use mailcraft_net::riser::{Answer, Call, Failure, Held, Identity, Outcome, Record, Records, Regarding, Status, Target};
 use serde_json::{Value, json};
 
 use crate::MailApp;
@@ -47,7 +48,7 @@ pub struct RiserJob {
     /// The account's sign-in settings, with this build's application id.
     pub oauth: mailcraft_model::OAuth,
     /// The Microsoft refresh token a RISER token is minted from (empty when signing in).
-    pub refresh: String,
+    pub refresh: Secret,
     /// Who signs in on Microsoft's page, when that is asked for.
     pub login_hint: String,
     /// The RISER token held, used while it is good.
@@ -86,7 +87,7 @@ struct Kept {
     /// The RISER token, in memory only.
     held: Option<Held>,
     /// A refresh token from signing in to RISER on Microsoft's page: this session's alone.
-    own_refresh: Option<String>,
+    own_refresh: Option<Secret>,
     who: Option<Identity>,
     targets: Option<Vec<Target>>,
     /// The table last chosen, for the next email.
@@ -164,7 +165,7 @@ struct Job {
     message: Option<Id>,
     what: What,
     /// The refresh token it was given.
-    from: String,
+    from: Secret,
     interactive: bool,
     rx: Receiver<Outcome>,
 }
@@ -247,10 +248,8 @@ fn message_id(m: &Message) -> Option<String> {
 /// The account's own Microsoft refresh token: this session's (the mail sign-in's, else the one a
 /// Graph job last brought; an entry that holds none is passed over), else the one the credential
 /// store gave.
-fn account_refresh(app: &MailApp, account: Id) -> Option<String> {
-    let kept = session_refresh(app, account);
-    let refresh = mailcraft_engine::sync_driver::refresh_token(kept, app.remembered("refresh", account));
-    (!refresh.is_empty()).then_some(refresh)
+fn account_refresh(app: &MailApp, account: Id) -> Option<Secret> {
+    session_refresh(app, account).map(Secret::from).or_else(|| app.remembered("refresh", account)).filter(|r| !r.is_empty())
 }
 
 /// This session's refresh token for `account`, when it has one.
@@ -368,7 +367,7 @@ fn start(app: &mut MailApp, account: Id, message: Option<Id>, what: What, call: 
     let (Some(oauth), login_hint) = (a.oauth.clone(), a.email.trim().to_string()) else { return };
     let kept = app.riser.accounts.get(&account);
     let from = match (interactive, kept.and_then(|k| k.own_refresh.clone())) {
-        (true, _) => String::new(),
+        (true, _) => Secret::default(),
         (false, Some(own)) => own,
         (false, None) => match account_refresh(app, account) {
             Some(refresh) => refresh,
@@ -418,7 +417,7 @@ fn apply(app: &mut MailApp, job: Job, outcome: Outcome) {
     let kept_own = app.riser.accounts.get(&job.account).and_then(|k| k.own_refresh.clone());
     let kept = app.riser.accounts.entry(job.account).or_default();
     kept.held = outcome.held;
-    if let Some(Secret(refresh)) = outcome.refresh {
+    if let Some(refresh) = outcome.refresh {
         if job.interactive || kept_own.as_deref() == Some(job.from.as_str()) {
             kept.own_refresh = Some(refresh);
         } else if account_refresh(app, job.account).as_deref() == Some(job.from.as_str()) {

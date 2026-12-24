@@ -25,7 +25,7 @@ fn minted(access: &str, refresh: &str) -> Tokens {
 }
 
 fn held(access: &str) -> Held {
-    Held { access: Secret(access.into()), expires_at: NOW + 3600 }
+    Held { access: access.into(), expires_at: NOW + 3600 }
 }
 
 /// `call` to the stand-in with the token `held`, minting `minted("new", "rotated")` when one
@@ -185,7 +185,7 @@ fn a_held_token_refused_with_401_is_minted_again_once() {
     assert!(fake.request(1).contains("Authorization: Bearer new\r\n"));
     // The new token is the one held now, and the rotated refresh token goes back to the window.
     assert_eq!(outcome.held, Some(held("new")));
-    assert_eq!(outcome.refresh, Some(Secret("rotated".into())));
+    assert_eq!(outcome.refresh, Some("rotated".into()));
 }
 
 #[test]
@@ -205,7 +205,7 @@ fn a_new_token_refused_is_not_minted_again() {
 #[test]
 fn a_token_about_to_run_out_is_not_sent() {
     let fake = FakeHttp::answering(json_answer("200 OK", "[]"));
-    let (outcome, mints) = ask(&fake, Some(Held { access: Secret("old".into()), expires_at: NOW + 60 }), &Call::Targets);
+    let (outcome, mints) = ask(&fake, Some(Held { access: "old".into(), expires_at: NOW + 60 }), &Call::Targets);
     assert_eq!(mints, 1);
     assert!(fake.request(0).contains("Authorization: Bearer new\r\n"));
     assert_eq!(outcome.held, Some(held("new")));
