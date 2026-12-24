@@ -175,6 +175,12 @@ jobs:
           tool: cargo-nextest@0.9.150,cargo-deny@0.20.2
       - name: Linux build dependencies
         run: .github/scripts/apt-mirrors.sh && sudo apt-get install -y libxkbcommon-dev libwayland-dev libgtk-3-dev
+      # Upstream's security baseline names its Dependabot configuration as evidence, which this
+      # branch leaves out: there for the checks alone.
+      - name: Upstream's Dependabot configuration, for the checks
+        env:
+          UPSTREAM: ${{ needs.plan.outputs.upstream }}
+        run: git show "refs/tags/$UPSTREAM:.github/dependabot.yml" > .github/dependabot.yml
       # Upstream's `cargo xtask workflows` rules are upstream's release process (newer ones: a
       # release started by hand on main by an allow-listed maintainer, which a scheduled release
       # can't be). So they check upstream's workflows, and zizmor (below) checks this one.

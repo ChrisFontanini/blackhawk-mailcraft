@@ -156,7 +156,8 @@ Blackhawk build's texts into the vX.Y.Z catalogue"): upstream's catalogue, the e
 had added, regenerated with `cargo xtask i18n`. Upstream's `.github/dependabot.yml` goes the
 same way: left out of every commit, then removed by a commit of its own at the top, because this
 build takes its dependencies from upstream's releases and Dependabot's weekly pull requests
-against `blackhawk` aren't wanted. Any other conflict stops the run.
+against `blackhawk` aren't wanted. Upstream's security baseline names that file as evidence, so
+**ci** puts upstream's back for its checks alone. Any other conflict stops the run.
 
 The push uses a deploy key (`BLACKHAWK_DEPLOY_KEY`): GitHub refuses pushes made with the
 workflow's own token when they change workflow files, and every upstream release changes some.
